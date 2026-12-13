@@ -18,6 +18,7 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         root=Path(tmp)
         names=["worked_scaffold_case","worked_lashing_balance"]
+        names=[n if (args.figures/(n+".pdf")).exists() else "Figure_%s_%s" % (i+7,n) for i,n in enumerate(names)]
         body=[r"\documentclass{article}",r"\usepackage{graphicx,geometry}",
               r"\geometry{margin=15mm}",r"\begin{document}\pagestyle{empty}"]
         for index,name in enumerate(names):
@@ -42,7 +43,7 @@ def main():
                     img0=np.asarray(native.render(scale=scale).to_pil())
                     direct=np.count_nonzero(np.min(img0[:,:,:3],axis=-1)<130)
                 assert direct>5000 and 0.9<count/direct<1.1,(i,count,direct)
-                for label in [["1 kN","L29","J1361","-32","75","7.5"],["J497","920.91","1001.16"]][i]:
+                for label in [["1 kN","J1069","L29","J1361"],["J497","920.91","1001.10","1.16"]][i]:
                     assert label in txt,(i,label)
                 if i==0:
                     assert "F5" in txt

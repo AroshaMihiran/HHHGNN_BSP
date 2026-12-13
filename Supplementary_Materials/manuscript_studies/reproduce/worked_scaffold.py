@@ -14,13 +14,16 @@ import pandas as pd
 
 CASE = "layout_0789_lc5"
 COMBO = "COMBO_SW_IL_WL"
-JOINTS = ["J77", "J497"]
+JOINTS = ["J77", "J497", "J1069"]
 DISP = ["Disp_U1_m", "Disp_U2_m", "Disp_U3_m", "Rot_R1_rad", "Rot_R2_rad", "Rot_R3_rad"]
 REACT = ["React_F1_kN", "React_F2_kN", "React_F3_kN", "React_M1_kNm",
          "React_M2_kNm", "React_M3_kNm"]
 def audit(workspace, out, reference):
     sys.path.insert(0, str(workspace))
-    import BSP_Fem_Solver as fem
+    if (workspace / "fem_solver.py").is_file():
+        import fem_solver as fem
+    else:
+        import BSP_Fem_Solver as fem
     root = reference
     j = pd.read_csv(root / "Joint_coordinate_FEM.csv").set_index("Joint_ID", drop=False)
     m = pd.read_csv(root / "Member.csv").set_index("Member_ID", drop=False)
@@ -61,7 +64,7 @@ def audit(workspace, out, reference):
         panels_load.loc[ids] += area * row.Loading_kN_per_m2 / 4
     point_work = j.working_load_kN - panels_load
     assert not p.Loading_kN_per_m2.ne(0).any()
-    assert point_work[point_work>0].to_dict()=={"J497":1.0}
+    assert point_work[point_work>0].to_dict()=={"J1069":1.0}
     assert j.impact_load_kN.eq(0).all() and j.wind_load_kN.eq(0).all()
     assert point_work.min() >= -2e-6
     loads = []
@@ -70,14 +73,16 @@ def audit(workspace, out, reference):
             assert "offset" in j.loc[jid].Connection_Type and j.loc[jid].Z < j.Z.max()
             loads.append(dict(kind=kind, joint=jid, kN=float(value)))
     spring = l.loc["L29"]
-    assert [spring.Original_Joint_ID, spring.Offset_Joint_ID] == JOINTS
+    assert [spring.Original_Joint_ID, spring.Offset_Joint_ID] == JOINTS[:2]
+    assert l.loc["L371", ["Original_Joint_ID","Offset_Joint_ID"]].tolist()==JOINTS[1:]
+    assert j.loc["J1069","Connection_Type"]=="transom-ledger-offset"
     details = {}
     signed = []
     end_check = []
     for ji, jid in enumerate(JOINTS):
         incident = m[(m.Start_Joint_ID == jid) | (m.End_Joint_ID == jid)]
         lst = l[(l.Original_Joint_ID == jid) | (l.Offset_Joint_ID == jid)]
-        assert len(incident) == 2 and set(lst.index) == ({"L29"} if ji==0 else {"L29","L371"})
+        assert len(incident) == (2,2,1)[ji] and set(lst.index) == ({"L29"},{"L29","L371"},{"L371"})[ji]
         assert not solver.restraints()[solver.dofs_of(jid)].any()
         actions = {}
         arm_ids = {}
@@ -88,9 +93,12 @@ def audit(workspace, out, reference):
             if ji == 0:
                 assert b.Member_Type.startswith("Standard") and abs(delta.Z) > 0
                 arm = "Above" if delta.Z > 0 else "Below"
-            else:
+            elif ji == 1:
                 assert b.Member_Type.startswith("Ledger") and abs(delta.X) > 0
                 arm = "Right" if delta.X > 0 else "Left"
+            else:
+                assert b.Member_Type == "Transom" and abs(delta.Y)>0
+                arm = "Transom beam"
             c = solver.member_cache[b.Member_ID]
             indices = solver.dofs_of(c["j1"]) + solver.dofs_of(c["j2"])
             local = c["Kl"] @ (c["T"] @ saved[indices])
@@ -104,19 +112,27 @@ def audit(workspace, out, reference):
             actions[arm] = c["R"].T @ loc_end[:3]
             actions[arm] = np.r_[actions[arm], c["R"].T @ loc_end[3:]]
             arm_ids[arm] = b.Member_ID
-        vector = spring[fem.LINK_DOF_COLS].to_numpy(float)
-        k = np.where(vector > 0, vector, fem.LINK_PENALTY)
-        actions["Lashing"] = k * (q.loc[jid, DISP].to_numpy(float) -
-                                   q.loc[JOINTS[1 - ji], DISP].to_numpy(float))
-        extra_link = lst.loc["L371"] if ji==1 else None
-        if extra_link is None:
-            actions["Transom"] = np.zeros(6)
+        if ji == 2:
+            # The transom end is the loaded joint. The action at the ledger
+            # from L371 must be equal and opposite to the action here.
+            transom = l.loc["L371"]
+            vector=transom[fem.LINK_DOF_COLS].to_numpy(float)
+            k = np.where(vector>0,vector,fem.LINK_PENALTY)
+            actions["L371"] = k * (q.loc[jid,DISP].to_numpy(float) - q.loc["J497",DISP].to_numpy(float))
         else:
-            other = extra_link.Offset_Joint_ID if extra_link.Original_Joint_ID == jid else extra_link.Original_Joint_ID
-            assert other == "J1069"
-            stiffness = extra_link[fem.LINK_DOF_COLS].to_numpy(float)
-            stiffness = np.where(stiffness > 0, stiffness, fem.LINK_PENALTY)
-            actions["Transom"] = stiffness * (q.loc[jid, DISP].to_numpy(float) - q.loc[other, DISP].to_numpy(float))
+            vector = spring[fem.LINK_DOF_COLS].to_numpy(float)
+            k = np.where(vector > 0, vector, fem.LINK_PENALTY)
+            actions["Lashing"] = k * (q.loc[jid, DISP].to_numpy(float) -
+                                       q.loc[JOINTS[1 - ji], DISP].to_numpy(float))
+            extra_link = lst.loc["L371"] if ji==1 else None
+            if extra_link is None:
+                actions["Transom"] = np.zeros(6)
+            else:
+                other = extra_link.Offset_Joint_ID if extra_link.Original_Joint_ID == jid else extra_link.Original_Joint_ID
+                assert other == "J1069"
+                stiffness = extra_link[fem.LINK_DOF_COLS].to_numpy(float)
+                stiffness = np.where(stiffness > 0, stiffness, fem.LINK_PENALTY)
+                actions["Transom"] = stiffness * (q.loc[jid, DISP].to_numpy(float) - q.loc[other, DISP].to_numpy(float))
         f = sum(factor * solver.load_vector(case)[solver.dofs_of(jid)]
                 for case, factor in fem.COMBOS[COMBO].items())
         reaction = q.loc[jid, REACT].to_numpy(float)
@@ -137,6 +153,10 @@ def audit(workspace, out, reference):
             signed.append([jid, name, arm_ids.get(name, ""), *component])
     balance = pd.DataFrame(signed, columns=["joint", "source", "member", "Fx_kN", "Fy_kN",
                                            "Fz_kN", "Mx_kNm", "My_kNm", "Mz_kNm"])
+    physical = balance.set_index(["joint","source"])
+    keys=["Fx_kN","Fy_kN","Fz_kN","Mx_kNm","My_kNm","Mz_kNm"]
+    np.testing.assert_allclose(physical.loc[("J497","Transom"),keys].to_numpy(float),
+                               -physical.loc[("J1069","L371"),keys].to_numpy(float),atol=1e-12)
     balance.to_csv(out / "worked_joint_actions.csv", index=False)
     spring_ranges = {}
     for family,g in l.groupby("Link_Type"):

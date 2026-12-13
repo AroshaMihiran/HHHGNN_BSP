@@ -109,7 +109,7 @@ def one_state(sc, bridge, work, out, k, load_amount, variant):
     j, m, links, info = variant(k)
     j = j.copy(deep=True)
     loaded = j.working_load_kN.ne(0)
-    assert j.loc[loaded,"Joint_ID"].tolist() == ["J497"]
+    assert j.loc[loaded,"Joint_ID"].tolist() == ["J1069"]
     assert np.isclose(j.loc[loaded,"working_load_kN"].item(),1.)
     assert (j[["impact_load_kN","wind_load_kN"]].fillna(0.) == 0).all().all()
     j.loc[loaded,"working_load_kN"] = load_amount
@@ -143,7 +143,7 @@ def one_state(sc, bridge, work, out, k, load_amount, variant):
     pd.DataFrame(memberships).rename(columns={"original_mesh_joints":"joint_ids"}).to_csv(out/("groups_"+suffix+".csv"),index=False)
     led = idx.get_indexer(sorted(set().union(*info["span_joints"].values())))
     assert array(forward_mask)[led,1].all() and array(d.force_mask)[led,1].all()
-    assert array(d.link_mask)[d.link_id.index("L29"),1] and not base["restraints"][idx.get_loc("J497"),2]
+    assert array(d.force_mask)[idx.get_loc("J1069"),1] and array(d.link_mask)[d.link_id.index("L29"),1] and not base["restraints"][idx.get_loc("J1069"),2]
     beam_ref = physical_beams(m)
     force_ref = base["loads"][:,[0,2]]+r[:,[0,2]]
     np.testing.assert_allclose(d.force_y.double().numpy(),force_ref,atol=2e-6)

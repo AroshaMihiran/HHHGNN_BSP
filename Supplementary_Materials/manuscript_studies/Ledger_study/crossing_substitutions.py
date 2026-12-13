@@ -31,9 +31,13 @@ def compare(study, workspace=None, supplement=None, data=None):
         np.testing.assert_array_equal(ids.to_numpy(), fields[saved_ids])
     ledger = fields["member_type"] == "Ledger_F5"
     nodes = np.unique(fields["beam_ends"][ledger])
-    loaded = list(joints.Joint_ID).index("J497")
+    loaded = list(joints.Joint_ID).index("J1069")
+    ledger_site = list(joints.Joint_ID).index("J497")
     lashing = list(links.Link_ID).index("L29")
-    assert len(nodes) == 122 and loaded in nodes
+    assert len(nodes) == 122 and loaded not in nodes and ledger_site in nodes
+    assert fields["force_mask"][loaded,1] and fields["working_load"][loaded] == 1.
+    assert fields["eq_group"][loaded] == fields["eq_group"][ledger_site]
+    assert tuple(fields["link_ends"][list(links.Link_ID).index("L371")]) == (ledger_site,loaded)
     free = ~fields["restraints"][:, 2].astype(bool)
     assert fields["link_mask"][lashing, 1] and free[loaded]
     uz_scale = json.loads((data / "normalization.json").read_text())["uz_range_mm"]
@@ -63,9 +67,10 @@ def compare(study, workspace=None, supplement=None, data=None):
             error = uz[nodes] - fields["fem_motion"][nodes, 1]*1000
             names = {"A4": "HH", "A5": "HHH"}
             records.append(dict(base_model=names[model], L29_Kz_from=names[donor if spring else model],
-                                J497_Sz_from=names[donor if force else model], ledger_joints=len(nodes),
+                                J1069_Sz_from=names[donor if force else model], ledger_joints=len(nodes),
                                 ledger_uz_nrmse_pct=100*np.sqrt(np.mean(error**2))/uz_scale,
-                                J497_uz_mm=uz[loaded], fem_J497_uz_mm=fields["fem_motion"][loaded, 1]*1000,
+                                J497_uz_mm=uz[ledger_site], fem_J497_uz_mm=fields["fem_motion"][ledger_site,1]*1000,
+                                J1069_uz_mm=uz[loaded], fem_J1069_uz_mm=fields["fem_motion"][loaded,1]*1000,
                                 relative_solve_residual=result["relative_residual"]))
     return pd.DataFrame(records)
 
@@ -80,7 +85,7 @@ if __name__ == "__main__":
     study = Path(__file__).resolve().parent
     table = compare(study, args.workspace.resolve() if args.workspace else None, args.supplement, args.data)
     reference = pd.read_csv(study/"data/crossing_substitutions_k09.csv")
-    keys=["base_model","L29_Kz_from","J497_Sz_from"]
+    keys=["base_model","L29_Kz_from","J1069_Sz_from"]
     assert table[keys].equals(reference[keys])
     np.testing.assert_allclose(table.ledger_uz_nrmse_pct,reference.ledger_uz_nrmse_pct,atol=.02 if args.data else 1e-6,rtol=0)
     args.output.parent.mkdir(exist_ok=True,parents=True)

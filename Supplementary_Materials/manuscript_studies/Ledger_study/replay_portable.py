@@ -31,7 +31,7 @@ def fresh(supplement,geometry,out):
         mesh=geometry/"meshes"/f"k{k:02d}"
         j,m,l=[pd.read_csv(mesh/name,float_precision="round_trip") for name in ("Joint_coordinate_FEM.csv","Member.csv","Link.csv")]
         meta=json.loads((mesh/"geometry.json").read_text())
-        assert meta["k"]==k and meta["point_kN"]==1 and j.loc[j.working_load_kN.ne(0),"Joint_ID"].tolist()==["J497"]
+        assert meta["k"]==k and meta["point_kN"]==1 and j.loc[j.working_load_kN.ne(0),"Joint_ID"].tolist()==["J1069"]
         idx=pd.Index(j.Joint_ID)
         solution=bridge.solve(j,m,l,app.CASE)
         closure=abs(solution["loads"][:,2].sum()+solution["reactions"][:,2].sum())

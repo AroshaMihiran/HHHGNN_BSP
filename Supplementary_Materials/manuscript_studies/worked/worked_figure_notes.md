@@ -1,52 +1,63 @@
 # Worked scaffold and joint figures
 
-Both figures use the native three-dimensional FEM mesh of layout 0789, case 5, with a downward working force of 1.00 kN on J497 and the exported nodal self-weight. All panel pressures, impacts and wind forces are zero. Panels (a), (b) and (d) share the original orthographic basis at 25 degrees azimuth and 15 degrees elevation. Both scaffold faces and the transoms are drawn from the actual three-dimensional coordinates. The load view emphasises the loaded front ledger F5. The FEM shape in (b) is obtained by magnifying all three translations twentyfold before projecting the displaced coordinates. Colour gives signed vertical FEM displacement in millimetres. Its dotted centrelines trace the complete original geometry. The two end markers on the leader locate the deformed endpoints J77 and J497 of lashing L29. The enlarged spring identifies L29 and J1361 marks the front brace's largest downward movement. Panel (c) shows unamplified FEM motion at the 41 joints along F5, ordered by undeformed X coordinate. A dotted line and circle identify J497 in each profile. Horizontal displacement is in micrometres, vertical displacement in millimetres and rotation in milliradians. Panel (d) maps all 1,168 assigned beam-element properties onto the original 3D scaffold. The three independent linear scales run from the observed minima to the observed maxima for elastic modulus (GPa), outer diameter (mm) and wall thickness (mm). Each element takes its own assigned value. The second figure preserves the author's crossing diagram and attaches the calculated signed actions to the two joint free bodies. Its PDF and SVG contain vector paths. The layered Illustrator master retains editable text.
+## Load path in layout 0789
 
-Figure 7(a) labels J497 at the 1 kN load arrow and identifies the loaded ledger F5. Its coordinate arrows use the same orthographic projection as the scaffold. The circled cross in Figure 8(a) indicates the positive Y direction into the page. Figure 8 marks the beam-end direction beside the signed action in all three balances. The corresponding direction keys are below (b), above (a), left (l) and right (r).
+The controlled case uses the original mesh of layout 0789, case 5. A downward working load of 1.00 kN acts at the transom–ledger offset J1069. The self-weight of the scaffold is 3.723613 kN. Panel pressures, impacts and wind loads are zero.
 
-## Drawing files
+The working load and the 1.783 N nodal weight at J1069 act on the transom side of lashing L371. The transom supplies an upward force of 0.682 N at this joint. L371 transfers 1,001.101 N downwards to joint J497 on front ledger F5. At J497, this force and the 1.161 N nodal weight are balanced by the left and right ledger segments and by lashing L29, which connects the ledger to the standard at J77. The corresponding upward forces are 46.510, 34.838 and 920.913 N. The values are rounded independently.
 
-The MATLAB display arrays are in `data/worked_scaffold_fields.mat`. Open `figures/Figure_7_worked_scaffold_case.fig` in MATLAB to edit the plotted objects. From the edition folder, rebuild the editable FIG, vector PDF and SVG, and PNG with MATLAB R2026a:
+## Reading the figures
+
+In Figure 7, panels (a), (b) and (d) show the same orthographic view at an azimuth of 25° and an elevation of 15°. The arrow in (a) locates the load at J1069. The dark line identifies ledger F5. The coordinates of J1069 and J497 coincide in the FEM representation, although the two joints have separate records in the equations of equilibrium.
+
+Panel (b) magnifies the three FEM translations twentyfold. Colour gives the signed vertical displacement in millimetres, and dotted lines show the original scaffold. The enlarged spring marks L29 and the two endpoints of the leader locate J77 and J497 in the deformed configuration. J1361 is the point of greatest downward movement on the front brace. Panel (c) gives the unamplified horizontal displacement, vertical displacement and rotation about the Y axis at the 41 joints along F5, ordered by their original X coordinate. The circle in each profile locates J497. Panel (d) shows the elastic modulus, outer diameter and wall thickness assigned to each of the 1,168 beam elements. Each colour scale spans the corresponding range of assigned values.
+
+Figure 8 resolves the actions on the two ends of L29. The circled cross denotes the positive Y direction into the page. The beam directions are below (b), above (a), left (l) and right (r). The applied action at each of J497 and J77 is its own nodal weight. The vertical action of L371 on J497 already accounts for the force transferred from J1069. The force and moment records for all three joints are in `data/worked_joint_actions.csv`, with loads, properties and displacements in `data/worked_case_audit.json`.
+
+## Finite-element checks
+
+Run the following commands from `manuscript_studies`. The geometry script reads the source layout in `Ledger_study/geometry/source_layout`. The reference solver is in the supplementary `code` directory. The independent vectorized assembly is in `reproduce/fast_fem.py`.
+
+    python reproduce/mesh_ledger.py regenerated/geometry --export-meshes
+    python reproduce/check_reference.py ../code regenerated/geometry/meshes regenerated/checks
+    python reproduce/worked_scaffold.py --workspace ../code --reference regenerated/geometry/meshes/k00 --out regenerated/checks
+
+Across the ten meshes, the vertical reaction imbalance is below 1.36 × 10⁻⁷ kN and the two solvers agree on vertical displacements to within 4.5 × 10⁻⁷ mm. The largest absolute residual in the six equilibrium equations at each of the three joints is below 2.8 × 10⁻⁸ kN for forces or kN m for moments. With the point load alone, the vertical displacement at any original joint differs from its original-mesh value by at most 6.6 × 10⁻⁶ mm. Including gravity raises this bound to 0.0107 mm as the lumped member weights are redistributed. Across the ten meshes, the total weight varies by less than 9 × 10⁻¹⁶ kN and its first moments by less than 4 × 10⁻¹⁵ kN m. See `data/FEM_mesh_replay.csv` and the geometry audits in `Ledger_study/geometry`.
+
+## Local model comparison
+
+For the forward models, the deformation of L29 is the absolute difference between the predicted vertical displacements at J77 and J497. Multiply the difference in metres by 1,000 to obtain millimetres. For the inverse models, read the vertical stiffness assigned to L29. A stiffness of 1 kN/m equals 1 N/mm. The two quantities therefore come from separate predictions.
+
+| Model | Forward deformation (mm) | Inverse stiffness (N/mm) |
+| --- | ---: | ---: |
+| FEM reference | 20.556 | 44.80 |
+| GNN | 20.635 | 46.21 |
+| H | 22.109 | 47.35 |
+| HH | 18.699 | 48.45 |
+| HHH | 19.123 | 43.06 |
+| HHH+Phy | 19.295 | 45.86 |
+
+In `Ledger_study/data/fields_k00.npz`, use the second column of each `forward_direct_A*` movement array for the deformation and the second column of the corresponding `inverse_link_A*` array at `link_ids == 'L29'` for stiffness. The independent outputs in `Ledger_study/native_check/fields_k00.npz` agree for all five models. The local scores are in `data/spatial_loaded_lashing_and_brace.csv`.
+
+## Figure files and verification
+
+Open `figures/Figure_7_worked_scaffold_case.fig` in MATLAB to edit the plotted objects. The following MATLAB R2026a commands recreate the native drawing from the saved display arrays. To rebuild those arrays from the FEM tables, replace the first argument with `'Ledger_study/geometry/meshes/k00'`.
 
     addpath('reproduce')
     worked_scaffold_matlab('data/worked_scaffold_fields.mat','regenerated')
 
-From the same folder, the source-field verification checks plotted geometry, signed displacement colours, response profiles and physical property colours against the original k00 FEM tables:
+The print script uses the native vector exports, DejaVu Serif Bold for headings and Times New Roman for body labels. It also marks L29 and extends the six profile axes. The verification script checks the plotted coordinates, displacement colours, profiles and material property maps against the native FEM tables.
 
-    python reproduce/verify_worked_scaffold.py Ledger_study/geometry/meshes/k00 figures
+    python reproduce/print_worked_scaffold.py regenerated regenerated/print ../figure_fonts/DejaVuSerif-Bold.ttf
+    python reproduce/verify_worked_scaffold.py Ledger_study/geometry/meshes/k00 regenerated/print
 
-The signed crossing actions and displacements are in `data/worked_joint_actions.csv` and `data/worked_case_audit.json`. Run `reproduce/draw_lashing_balance.jsx` in Adobe Illustrator to make `figures/illustrator/Figure_8_worked_lashing_balance.ai`. The script uses the two data files and Times New Roman. The AI master contains a PDF-compatible vector page. For LaTeX inclusion, remove only its always-visible layer wrappers and verify visually identical pixels:
+For Figure 8, run `reproduce/draw_lashing_balance.jsx` in Adobe Illustrator to refresh the numerical labels in the matching numbered Illustrator master. The script preserves the artboard, direction of the plotted actions and editable vectors. Labels use Times New Roman and headings use Times New Roman Bold. The following commands prepare the print PDF from the PDF-compatible master, check its actions and export the SVG.
 
     python reproduce/prepare_lashing_pdf.py figures/illustrator/Figure_8_worked_lashing_balance.ai figures/Figure_8_worked_lashing_balance.pdf
     python reproduce/check_lashing_export.py figures/Figure_8_worked_lashing_balance.pdf data
     python reproduce/export_balance_svg.py figures/Figure_8_worked_lashing_balance.pdf figures/Figure_8_worked_lashing_balance.svg
 
-The first two commands require pypdf, NumPy and pypdfium2. The separate SVG export uses PyMuPDF and NumPy. Rendering the published SVG and PDF at the same size gave a mean channel difference of 1.31 on the 0–255 scale. A separate two-page TeX proof checked both figures for visible line work, labels and signed force values against the independent PDF renders. The proof can be repeated using `python reproduce/verify_inclusion.py figures TECTONIC_EXECUTABLE TECTONIC_CACHE`.
+The two-page inclusion test checks both figures in a rendered TeX document. Supply the local Tectonic executable and cache paths.
 
-## Independent FEM calculation
+    python reproduce/verify_inclusion.py figures TECTONIC_EXECUTABLE TECTONIC_CACHE
 
-From the project directory containing `BSP_Fem_Solver.py`, set `BSP_MODEL_WORKSPACE` to that directory and `BSP_DATASET_DIR` to the original DATASET folder. Use the generator and original solver to create the pressure-free input tables, verify both finite-element solutions at every mesh, and produce the native joint and beam actions. The example uses the script paths relative to the edition.
-
-    python reproduce/mesh_ledger.py regenerated/geometry --export-meshes
-    python reproduce/check_reference.py WORKSPACE regenerated/geometry/meshes regenerated/checks
-    python reproduce/worked_scaffold.py --workspace WORKSPACE --reference regenerated/geometry/meshes/k00 --out regenerated/checks
-
-The check runs the original six-degree-of-freedom Timoshenko solver and the independently vectorized assembly with the same 1 kN point force and gravity. The largest vertical reaction imbalance across the ten meshes is 1.36 × 10⁻⁷ kN and the largest difference in vertical displacement between solvers is below 4.8 × 10⁻⁷ mm. All six signed equations for the two worked joints balance within 5 × 10⁻⁸ kN or kN m. Repeating the solve with only the point load changes vertical displacements at original joints by at most 6.6 × 10⁻⁶ mm through refinement. With gravity, redistribution of the lumped beam weight causes changes up to 0.0107 mm. The archived total gravity is 3.723613 kN. Across refinements its drift remains below 9 × 10⁻¹⁶ kN and its first-moment drift below 4 × 10⁻¹⁵ kN m.
-
-The numerical and production evidence is in `data/FEM_mesh_replay.csv`, `data/worked_joint_actions.csv`, `data/worked_case_audit.json`, the image source paths above and the input and figure SHA-256 registers. The drawing of L29 accounts for the other lashing at the same ledger joint, L371. The working force is applied to the ledger side, J497, while J1069 remains the other endpoint of the transom lashing.
-
-The local model comparison uses `Ledger_study/data/fields_k00.npz`. For both supervised endpoints of L29, take the magnitude of the difference of column 1 (zero-based) of each `forward_direct_A*` movement array and multiply by 1000 to convert m to mm. For the inverse estimates read column 1 of the matching `inverse_link_A*` array at `link_ids == 'L29'`. A kN/m is numerically equal to a N/mm. Independent archived outputs in `Ledger_study/native_check/fields_k00.npz` reproduce these results.
-
-| Model | Vertical deformation (mm) | Vertical stiffness (N/mm) |
-| --- | ---: | ---: |
-| FEM | 20.556 | 44.80 |
-| GNN | 19.00 | 55.35 |
-| H | 23.19 | 57.59 |
-| HH | 20.45 | 56.24 |
-| HHH | 19.11 | 54.18 |
-| HHH+Phy | 20.94 | 58.23 |
-
-
-## Preparing the print lettering
-
-The MATLAB figure and layered Illustrator master retain editable geometry and labels. Regenerate the vector exports with worked_scaffold_matlab.m and draw_lashing_balance.jsx. Pass the PDF-compatible Illustrator master through prepare_lashing_pdf.py first. Both native drawings use Times New Roman for body labels. The distributed publication_lettering.py applies the embedded DejaVu Serif Bold heading face using PyMuPDF and the DejaVuSerif-Bold.ttf file. Supply distinct native and published filenames. For MATLAB also supply the source and final SVG paths. The MATLAB SVG retains live labels, original element polylines and colour values. Use export_balance_svg.py on the finalized Illustrator PDF to generate an SVG with editable headings and labels. In Figure 8 the dashed black rules separate the beam-action headings and their values.

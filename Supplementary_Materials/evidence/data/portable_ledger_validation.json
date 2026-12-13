@@ -18,8 +18,8 @@
   },
   "archived_and_fresh_crossing_substitution_solves_each": 8,
   "max_crossing_difference_NRMSE_percentage_points": 0.0,
-  "max_relative_FEM_residual": 1.4723798393625924e-07,
-  "max_vertical_load_closure_kN": 1.3099126316973297e-07,
+  "max_relative_FEM_residual": 2.4337035058047415e-07,
+  "max_vertical_load_closure_kN": 1.3102080487215062e-07,
   "checked_profile_atlas_numeric_entries": 4240,
   "verified_vector_plot_points": 9735
 }

@@ -192,7 +192,7 @@ def make_figure(task, fields, out):
     assert len(beams) == 1168 and len(links) == 499
     marker_id = "J1361" if task == "forward" else "J497"
     marker = int(np.flatnonzero(f["joint_ids"] == marker_id).item())
-    load = int(np.flatnonzero(f["joint_ids"] == "J497").item())
+    load = int(np.flatnonzero(f["joint_ids"] == "J1069").item())
     np.testing.assert_array_equal(f["points"], [load])
     ref = coordinates(xyz, f["reference"])
     all_positions = np.vstack([coordinates(xyz, fields[panel + "_" + m])
@@ -221,7 +221,7 @@ def make_figure(task, fields, out):
             ax.annotate("", xy=(px, py+.02), xytext=(px, arrow_top),
                         arrowprops=dict(arrowstyle="-|>", shrinkA=0, shrinkB=0,
                                         mutation_scale=6., linewidth=.85, color=LOAD), zorder=8)
-            load_label = ax.annotate("1 kN", (px, arrow_top), xytext=(3., 2.2), textcoords="offset points",
+            load_label = ax.annotate("1 kN", (px, arrow_top), xytext=(3., -4.2), textcoords="offset points",
                         fontsize=7.4, color=LOAD, va="center", zorder=8,
                         path_effects=[patheffects.withStroke(linewidth=1.5, foreground="white")])
         else:

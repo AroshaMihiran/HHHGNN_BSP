@@ -79,6 +79,11 @@ def check(edition, figures):
         xyz, ref_motion = native["xyz"], native["fem_motion"]
         ref = coordinates(xyz, ref_motion)
         beams, links = native["beam_ends"], native["link_ends"]
+        load=np.flatnonzero(native["working_load"])
+        assert native["joint_ids"][load].tolist()==["J1069"] and native["working_load"][load].item()==1.
+        with np.load(edition/"data/scaffold_example_fields.npz") as f:
+            for task in ["forward","inverse"]:
+                np.testing.assert_array_equal(f[task+"_points"],load)
         layers = xyz[beams,1]
         assert (np.sum(np.all(layers == 0., axis=1)), np.sum(np.all(layers == .9, axis=1)),
                 np.sum(layers[:,0] != layers[:,1]), len(links)) == (506,474,188,499)

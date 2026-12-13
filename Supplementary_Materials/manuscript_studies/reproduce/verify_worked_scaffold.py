@@ -38,7 +38,7 @@ def verify(mesh, figure, magnification=20):
     beam = pd.read_csv(mesh / "Member.csv")
     field = pd.read_csv(mesh / "Joint_results_FEM.csv").query("Load_Case=='COMBO_SW_IL_WL'").set_index("Joint_ID").loc[joints.index]
     loaded = joints.index[joints.working_load_kN.gt(0)]
-    assert loaded.tolist() == ["J497"] and joints.loc["J497", "working_load_kN"] == 1
+    assert loaded.tolist() == ["J1069"] and joints.loc["J1069", "working_load_kN"] == 1
     assert abs(joints.self_weight_kN.sum()-3.723613) < 1e-7 and not joints.impact_load_kN.any()
     xyz = joints[["X", "Y", "Z"]].to_numpy()
     movement = field[["Disp_U1_m", "Disp_U2_m", "Disp_U3_m"]].to_numpy()
@@ -59,6 +59,7 @@ def verify(mesh, figure, magnification=20):
     if not source.exists():
         source = figure / "worked_scaffold_case.svg"
     vector = ET.parse(source)
+    assert "1 kN at J1069" in "".join(vector.getroot().itertext())
     groups = list(vector.iter(SVG+"g"))
     all_lines = [points(poly) for g in groups for poly in g.findall(SVG+"polyline")]
     assert not list(vector.iter(SVG+"image"))

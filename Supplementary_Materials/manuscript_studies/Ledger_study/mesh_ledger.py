@@ -20,7 +20,9 @@ CASE = "layout_0789_lc5"
 PACKAGED_SOURCE = Path(__file__).resolve().parent / "geometry/source_layout"
 DATASET = Path(os.environ.get("BSP_DATASET_DIR", PACKAGED_SOURCE if (PACKAGED_SOURCE/CASE).is_dir() else WORKSPACE.parent/"DATASET"))
 LEDGER = "Ledger_F5"
-LOAD_JOINT = "J497"
+LOAD_JOINT = "J1069"
+LEDGER_JOINT = "J497"
+TRANSOM_LINK = "L371"
 LASHING = "L29"
 STANDARD_JOINT = "J77"
 LIVE = ["working_load_kN", "impact_load_kN", "wind_load_kN"]
@@ -76,8 +78,15 @@ def _tables(k):
         ids.sort(key=sorted_roots.__getitem__)
         assert all(ends.loc[a,ENDS[1]] == ends.loc[b,ENDS[0]] for a,b in zip(ids, ids[1:]))
     load = raw["Link"][raw["Link"].Link_ID.eq(LASHING)].iloc[0]
-    assert (load.Link_Type,load.Original_Joint_ID,load.Offset_Joint_ID) == ("stand-ledger", STANDARD_JOINT, LOAD_JOINT)
-    assert load.KUz_kN_per_m > 0 and ends.loc[by_span[4][-1], ENDS[1]] == ends.loc[by_span[5][0], ENDS[0]] == LOAD_JOINT
+    assert (load.Link_Type,load.Original_Joint_ID,load.Offset_Joint_ID) == ("stand-ledger", STANDARD_JOINT, LEDGER_JOINT)
+    assert load.KUz_kN_per_m > 0 and ends.loc[by_span[4][-1], ENDS[1]] == ends.loc[by_span[5][0], ENDS[0]] == LEDGER_JOINT
+    tie = raw["Link"].set_index("Link_ID").loc[TRANSOM_LINK]
+    assert (tie.Link_Type, tie.Original_Joint_ID, tie.Offset_Joint_ID) == ("transom-ledger", LEDGER_JOINT, LOAD_JOINT)
+    assert tie.KUz_kN_per_m == -1.0
+    assert raw["Joint_coordinate_FEM"].set_index("Joint_ID").loc[LOAD_JOINT,"Connection_Type"]=="transom-ledger-offset"
+    assert (xyz.loc[LEDGER_JOINT]==xyz.loc[LOAD_JOINT]).all()
+    assert LOAD_JOINT in native[native.Member_Type.eq("Transom")][ENDS].to_numpy().ravel()
+    assert LOAD_JOINT not in roots[ENDS].to_numpy().ravel()
     joint_tables = {n: f.set_index("Joint_ID").to_dict(orient="index") for n, f in tables.items()}
     jnum = max(int(s[1:]) for s in native_joint_ids) + 1
     mnum = max(int(s[1:]) for s in native.Member_ID) + 1
@@ -160,6 +169,7 @@ def _tables(k):
     lj=out["Joint_coordinate_FEM"].set_index("Joint_ID").loc[LOAD_JOINT]
     info=dict(case=CASE,k=int(k),ledger=LEDGER,ledger_id=LEDGER,
               load_joint=LOAD_JOINT,load_joint_id=LOAD_JOINT,lashing=LASHING,standard_joint=STANDARD_JOINT,
+              ledger_joint=LEDGER_JOINT,transom_lashing=TRANSOM_LINK,
               point_kN=1.,gravity_kN=float(final.sum()),ledger_elements=int(masked.sum()),
               gravity_change_kN=float(weight_delta),gravity_first_moments_drift_kNm=moment_delta.tolist(),
               load_xyz=[float(lj[c]) for c in XYZ],total_vertical_load_kN=float(final.sum()+1),

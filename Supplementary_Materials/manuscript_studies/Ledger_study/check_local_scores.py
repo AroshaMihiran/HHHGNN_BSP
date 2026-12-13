@@ -63,12 +63,20 @@ def validate(data,geometry,edition=None,workspace=None):
     audit=[]
     for k in range(10):
         f=read_fields(data/f"fields_k{k:02d}.npz")
-        site=list(f["joint_ids"]).index("J497")
+        site=list(f["joint_ids"]).index("J1069")
         lash=list(f["link_ids"]).index("L29")
         assert f["working_load"][site]==1 and len(np.nonzero(f["working_load"])[0])==1
         assert np.array_equal(f["native_joint"],np.isin(f["joint_ids"],original.index))
         selected=f["member_type"]=="Ledger_F5"
         ledger_nodes=np.unique(f["beam_ends"][selected])
+        pivot=list(f["joint_ids"]).index("J497")
+        assert site not in ledger_nodes and pivot in ledger_nodes
+        assert f["force_mask"][site,1] and f["eq_group"][site]==f["eq_group"][pivot]
+        assert tuple(f["link_ends"][list(f["link_ids"]).index("L371")])==(pivot,site)
+        assert np.all(f["link_ends"][lash]==[list(f["joint_ids"]).index("J77"),pivot])
+        assert np.all(f["xyz"][site]==f["xyz"][pivot])
+        assert np.max(abs(f["fem_motion"][site,1]-f["fem_motion"][pivot,1]))<2e-10
+        assert pts.loc[k].joint.eq("J1069").all()
         ref=f["fem_motion"][:,1]*1000.
         ref_ei=f["fem_beam"][:,1]
         if k==0:
@@ -99,6 +107,8 @@ def validate(data,geometry,edition=None,workspace=None):
                         pred_ei=f["inverse_beam_"+mid][:,1].astype(float)
                         vals=measure(pred_ei[seg]-ref_ei[seg],ei_scale,weights)
                         same("EI metrics",vals,row[list(RIGID)].to_numpy())
+                        rms_ref=np.sqrt(np.dot(weights,ref_ei[seg]**2)/weights.sum())
+                        same("relative RMS rigidity",[rms_ref,100*vals[0]/rms_ref],row[["ei_reference_rms_knm2","ei_relative_rms_pct"]].to_numpy())
                         if label=="all":
                             cp=pts.loc[(k,engine)]
                             same("point references and coordinate",[f["fem_link"][lash,1],f["fem_force"][site,1],x[site]],

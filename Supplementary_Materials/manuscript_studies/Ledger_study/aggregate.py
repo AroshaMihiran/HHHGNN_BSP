@@ -53,6 +53,8 @@ def table(f, meta, k, uz_range, ei_range, collector):
     lash = indices(f["link_ids"],[meta["lashing"]])[0]
     truth = f["fem_motion"][:,1]*1000
     assert f["link_mask"][lash,1] and f["force_mask"][site,1]
+    assert site not in ledger_nodes and f["working_load"][site]==1
+    assert meta["ledger_joint"] in scope[-1][1] and meta["load_joint"]=="J1069"
     for label,joint_names,member_names in scope:
         nodes = indices(f["joint_ids"],joint_names)
         beams = indices(f["member_ids"],member_names)
@@ -128,7 +130,7 @@ def main(data,geometry):
                 displacement_population="all distinct ledger joints on the current mesh, including the endpoints of the selected region",
                 rigidities="ei_rmse_knm2 and ei_mae_knm2 use physical EI and element-length weights. Figure 15 uses ei_relative_rms_pct = 100 * ei_rmse_knm2 / ei_reference_rms_knm2. The reference RMS uses the assigned EI and element lengths within the indicated span or the entire ledger. The supplemental ei_nrmse_pct and ei_nmae_pct use ei_range_knm2 as the denominator.",
                 equilibrium="sum of component means of original squared normalized residuals; all valid current joints plus eligible inverse groups intersecting those joints; each group appears once per region; no rows means unavailable",
-                point="signed inferred vertical net nodal force including gravity, and finite vertical lashing stiffness")
+                point="signed vertical net nodal force at transom J1069 including its gravity, and finite vertical stiffness of L29 between ledger J497 and standard J77")
     (data/"normalization.json").write_text(json.dumps(meta,indent=2),encoding="utf8")
     print(meta)
 

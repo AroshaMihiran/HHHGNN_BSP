@@ -22,7 +22,9 @@ frontBeam=all(front(d.beams),2); rearBeam=all(back(d.beams),2);
 frontLink=all(front(d.links),2);
 ledger=d.refined;
 joint=indices(d.joints,"J497"); stand=indices(d.joints,"J77");
-assert(d.pointJoint==joint && d.pointLoad==1);
+transom=indices(d.joints,"J1069");
+assert(d.pointJoint==transom && d.pointLoad==1);
+assert(all(d.xyz(transom,:)==d.xyz(joint,:)));
 assert(front(joint) && nnz(ledger)==40);
 peak=indices(d.joints,"J1361"); uz=1000*d.displacement(:,3);
 assert(uz(peak)==min(uz) && abs(uz(peak)+48.5201)<.001);
@@ -47,9 +49,9 @@ for k=1:size(ground,1)
 end
 plot(ax,Q(d.putlog,1),Q(d.putlog,2),'d','MarkerSize',3.0,'MarkerFaceColor','w',...
     'MarkerEdgeColor',ink,'LineWidth',.55);
-p=Q(joint,:);
+p=Q(transom,:);
 arr(ax,p+[0 2.56],p,plum,.54,.18,.75);
-text(ax,p(1),p(2)+2.93,'1 kN at J497','Color',plum,'FontWeight','bold',...
+text(ax,p(1),p(2)+2.93,'1 kN at J1069','Color',plum,'FontWeight','bold',...
     'FontSize',9,'HorizontalAlignment','center','Clipping','off');
 % Project global unit vectors using the same camera as the ledger.
 key=flat(f,[232 343 46 38],[0 46 0 38]);
@@ -96,7 +98,7 @@ plot(axb,Qdef(peak,1),Qdef(peak,2),'o','MarkerSize',3.35,'Color',ink,'MarkerFace
 axk=flat(f,[12 332 250 17],[0 250 0 17]);
 plot(axk,5,10,'^','MarkerSize',4.1,'MarkerFaceColor','w','Color',quiet); text(axk,11,10,'Pinned base');
 plot(axk,73,10,'d','MarkerSize',3.6,'MarkerFaceColor','w','Color',ink); text(axk,79,10,'Putlog');
-plot(axk,[132 145],[10 10],'Color',ink,'LineWidth',1.25); text(axk,150,10,'Loaded ledger F5');
+plot(axk,[132 145],[10 10],'Color',ink,'LineWidth',1.25); text(axk,150,10,'Front ledger F5');
 axk=flat(f,[279 332 241 17],[0 241 0 17]);
 plot(axk,[0 16],[10 10],':','Color',quiet,'LineWidth',.85);
 text(axk,20,10,'Undeformed');
@@ -294,5 +296,5 @@ for k=1:height(p)
 end
 work=j.working_load_kN-panelShare; hit=j.impact_load_kN;
 assert(all(hit==0)); d.pointJoint=find(work>0); d.pointLoad=work(d.pointJoint);
-assert(j.Joint_ID(d.pointJoint)=="J497" && d.pointLoad==1);
+assert(j.Joint_ID(d.pointJoint)=="J1069" && d.pointLoad==1);
 end

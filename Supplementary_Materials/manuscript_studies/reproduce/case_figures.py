@@ -27,7 +27,9 @@ def assemble(raw, edition):
     truth=src["fem_motion"]
     scores=pd.read_csv(raw/"scores_k00.csv").set_index(["task","model"],verify_integrity=True)
     fields=plots.scoring_fields(src,scores,pd.read_csv(data/"split_accuracy.csv"))
-    point_idx=int(np.flatnonzero(src["joint_ids"]=="J497").item())
+    point_idx=int(np.flatnonzero(src["joint_ids"]=="J1069").item())
+    assert np.flatnonzero(src["working_load"]).tolist()==[point_idx]
+    assert np.isclose(src["working_load"][point_idx],1.)
     peak=int(np.argmin(truth[:,1]))
     for model,name in MODELS.items():
         idx=model[-1]
@@ -66,6 +68,8 @@ def assemble(raw, edition):
     pd.DataFrame(summary).to_csv(data/"native_0789_motion.csv",index=False)
     pd.DataFrame(markers).to_csv(data/"controlled_0789_case_errors.csv",index=False)
     np.savez_compressed(data/"scaffold_example_fields.npz",**fields)
+    from spatial_tables import compute
+    compute(raw, data)
     with plt.rc_context():
         native_boxes.draw(data,fig)
     for name in ["native_box_quantiles.csv","controlled_0789_box_positions.csv"]:

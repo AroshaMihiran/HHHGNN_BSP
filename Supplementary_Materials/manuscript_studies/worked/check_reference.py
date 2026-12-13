@@ -14,8 +14,12 @@ def main():
     parser.add_argument("output",type=Path)
     args=parser.parse_args()
     args.output.mkdir(exist_ok=True,parents=True)
-    sys.path[:0]=[str(args.workspace),str(args.workspace/"tmp/nov25_mesh")]
-    import BSP_Fem_Solver as original
+    sys.path.insert(0, str(args.workspace.resolve()))
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    if (args.workspace / "fem_solver.py").is_file():
+        import fem_solver as original
+    else:
+        import BSP_Fem_Solver as original
     from fast_fem import solve
     rows=[]
     prev=None
@@ -33,9 +37,9 @@ def main():
         np.testing.assert_allclose(uf,u,atol=1.4e-7,rtol=4e-5)
         assert abs(r[:,2].sum()-4.723613)<5e-6
         assert abs(rf[:,2].sum()-4.723613)<5e-6
-        assert j.loc[j.working_load_kN>0,"Joint_ID"].tolist()==["J497"]
+        assert j.loc[j.working_load_kN>0,"Joint_ID"].tolist()==["J1069"]
         ids=j.set_index("Joint_ID")
-        idx=ids.index.get_loc("J497")
+        idx=ids.index.get_loc("J1069")
         if k==0:
             baseline=ids
             ref=up.copy()

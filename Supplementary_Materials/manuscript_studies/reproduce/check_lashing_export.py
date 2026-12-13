@@ -1,4 +1,4 @@
-"""Verify movements and all six signed joint balances against the FEM records."""
+"""Check the six displayed balances and the transom-end actions against the FEM records."""
 import argparse
 import csv
 import json
@@ -34,6 +34,15 @@ def verify(figure, data):
         for component in ("Fx_kN", "Fz_kN", "My_kNm"):
             net = sum(float(rows[joint, s][component]) for s in [*sources, "Applied", "Lashing", "Transom", "Reaction"])
             assert abs(net) < 1e-7, (joint, component, net)
+    # The prescribed point force is on the transom end, not on the ledger.
+    assert case["point_loads"] == [{"kind":"Working","joint":"J1069","kN":1.0}]
+    assert case["pressure_resultant_kN"] == 0
+    assert abs(float(rows["J497", "Applied"]["Fz_kN"]) + ledger["nodal_self_weight_kN"]) < 1e-9
+    transom = {k:rec for (j,k),rec in rows.items() if j=="J1069" and k!="Residual"}
+    assert "L371" in transom and "Applied" in transom
+    for component in ("Fx_kN", "Fz_kN", "My_kNm"):
+        assert abs(sum(float(r[component]) for r in transom.values())) < 1e-7
+        assert abs(float(rows["J497","Transom"][component]) + float(transom["L371"][component])) < 1e-8
     components = [
         ("Fz_kN", 2, "(b) Vertical force balance (N)", "KUz_kN_per_m", movement),
         ("My_kNm", 3, "(c) Moment balance (N·m)", "KRy_kNm_per_rad",
@@ -61,7 +70,7 @@ def verify(figure, data):
             terms[0] += " (b)" if joint=="J77" else " (l)"
             terms[1] += " (a)" if joint=="J77" else " (r)"
             assert " ".join([joint, *terms, "≈ 0"]) in panel, (joint, title, terms)
-    print("Verified both joints and all six printed equations against the beam-end, spring and applied FEM actions.")
+    print("Verified all six printed balances, the load at J1069 and the force transfer through L371.")
 
 
 if __name__ == "__main__":

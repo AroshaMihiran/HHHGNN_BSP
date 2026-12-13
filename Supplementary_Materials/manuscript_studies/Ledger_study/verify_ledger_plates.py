@@ -85,7 +85,10 @@ class Axis:
 
 
 def svg_axes(folder, name, count):
-    root=ET.parse(folder/f"ledger_mesh_{name}.svg").getroot()
+    path=folder/f"ledger_mesh_{name}.svg"
+    if not path.exists():
+        path=next(folder.glob(f"Figure_*_ledger_mesh_{name}.svg"))
+    root=ET.parse(path).getroot()
     for node in root.iter():
         node.tag=node.tag.rsplit("}",1)[-1]
     groups = [g for g in root.iter("g") if g.get("id", "").startswith("axes_")]

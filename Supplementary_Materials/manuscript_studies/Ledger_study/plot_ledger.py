@@ -168,9 +168,38 @@ def ledger_axis(ax, study, show_x=True):
     ax.yaxis.set_major_locator(MaxNLocator(nbins=4))
 
 
+def extend_axes(fig, name):
+    """Use point units for the arrowheads so their size is independent of the data scale."""
+    from matplotlib.path import Path as Path2D
+    from matplotlib.patches import PathPatch
+    from matplotlib.transforms import Affine2D, ScaledTranslation
+    colour="#526061"
+    tip = Path2D([(0.,0.),(-1.562,-.58),(-3.5,-1.568),(-4.701,-2.616),
+                  (-3.755,0.),(-4.701,2.615),(-3.5,1.568),(-1.562,.579),(0.,0.),(0.,0.)],
+                 [1,4,4,4,2,2,4,4,4,79])
+    for ax in fig.axes:
+        if ax.title.get_text():
+            ax.set_title(ax.title.get_text(),pad=13.3,fontsize=ax.title.get_fontsize(),
+                         weight="bold",fontfamily="DejaVu Serif")
+        if ax._left_title.get_text():
+            ax.set_title(ax._left_title.get_text(),loc="left",x=10./(ax.get_position().width*fig.get_figwidth()*72.),pad=10.4,
+                         fontsize=ax._left_title.get_fontsize(),weight="bold",fontfamily="DejaVu Serif")
+        for angle,(x,y) in ((0,(1,0)),(90,(0,1))):
+            rotation=Affine2D().rotate_deg(angle)
+            scale=Affine2D().scale(1/72.)+fig.dpi_scale_trans
+            origin=ScaledTranslation(x,y,ax.transAxes)
+            tr=rotation+scale+origin
+            ax.add_line(Line2D([0,5.68],[0,0],color=colour,lw=.55,
+                               solid_capstyle='butt',clip_on=False,transform=tr,zorder=6))
+            ax.add_patch(PathPatch(tip,fc=colour,ec='none',clip_on=False,zorder=7,
+                                   transform=Affine2D().translate(9.,0)+tr))
+
+
+
 def save(fig, folder, name):
     from publication_fonts import style_plot
     style_plot(fig)
+    extend_axes(fig,name)
     if name == "ledger_mesh_profiles":
         fig.axes[0].yaxis.label.set_fontfamily("DejaVu Serif")
     for ext, meta in (("pdf", METADATA), ("svg", {"Date": None})):
@@ -216,8 +245,8 @@ def profile_page(study, folder, levels, filename):
 
 
 def convergence(study, folder):
-    fig, axes = plt.subplots(2, 2, figsize=(7.20, 3.86))
-    fig.subplots_adjust(left=.10, right=.983, bottom=.155, top=.835, hspace=.27, wspace=.29)
+    fig, axes = plt.subplots(2, 2, figsize=(7.20+6/72, 3.86))
+    fig.subplots_adjust(left=.10*518.4/524.4, right=.983*518.4/524.4, bottom=.155, top=.835, hspace=.27, wspace=.29)
     legend(fig, .997)
     all_scores = study.metrics[study.metrics.span.eq("all")]
     for col, (metric, title) in enumerate([("nrmse_pct", "Vertical displacement NRMSE (%)"),
@@ -241,8 +270,8 @@ def convergence(study, folder):
 
 
 def identification(study, folder):
-    fig = plt.figure(figsize=(7.18, 6.32))
-    rows = fig.add_gridspec(4, 1, left=.095, right=.982, bottom=.095, top=.911, hspace=.68)
+    fig = plt.figure(figsize=(7.18+5/72, 6.32))
+    rows = fig.add_gridspec(4, 1, left=.095*516.96/521.96, right=.982*516.96/521.96, bottom=.095, top=.911, hspace=.68)
     span_grid = rows[:3].subgridspec(3, 3, hspace=.68, wspace=.36)
     span_axes = [fig.add_subplot(cell) for cell in span_grid]
     point_grid = rows[3].subgridspec(1, 2, wspace=.34)
@@ -263,7 +292,7 @@ def identification(study, folder):
     p = study.points
     true = p[p.model.eq("GNN")].sort_values("k")
     for cell, (stem, label, name) in zip(point_grid, (("kz", r"$K_z$ (kN/m)", "(j)  Stiffness at L29"),
-                                                     ("fz", r"$S_z$ (kN)", "(k)  Net force at J497"))):
+                                                     ("fz", r"$S_z$ (kN)", "(k)  Net force at J1069"))):
         ax = fig.add_subplot(cell)
         ax.plot(true.k, true[stem+"_true"], lw=1.45, color=REF_COLOR, gid="reference_"+stem, zorder=5)
         for model in MODELS:
@@ -320,7 +349,7 @@ def overview_page(study, task):
     fig, axes = plt.subplots(10, 2, figsize=(8.27, 11.69), sharex=True, sharey="col")
     fig.subplots_adjust(top=.868, bottom=.070, left=.14, right=.975, wspace=.22, hspace=.25)
     atlas_header(fig, DISPLAY[task]+" along the loaded front ledger",
-                 "Scaffold 0789   ·   Ledger F5   ·   1 kN downward at J497 and self-weight")
+                 "Scaffold 0789   ·   Ledger F5   ·   1 kN downward at J1069 and self-weight")
     axes[0, 0].set_title("Vertical displacement (mm)", fontsize=11.0, weight="bold", pad=5)
     axes[0, 1].set_title("Signed displacement error (mm)", fontsize=11.0, weight="bold", pad=5)
     task_fields = study.profile[study.profile.task.eq(task)]
@@ -334,7 +363,7 @@ def overview_page(study, task):
         y = shape.get_position().y0+shape.get_position().height/2.
         fig.text(.031, y, f"$n_j+{k}$" if k else "Initial $n_j$", fontsize=10, weight="regular", va="center")
     fig.text(.55, .036, "Distance along the ledger (m)", ha="center", fontsize=10)
-    fig.text(.035, .012, "Error = model − FEM. Grey rules locate span boundaries. The dotted rule marks the loaded offset.",
+    fig.text(.035, .012, "Error = model − FEM. Grey rules locate span boundaries. The dotted rule locates the transom load along the ledger.",
              fontsize=8.9)
     return fig
 
@@ -411,7 +440,7 @@ def point_grid(fig, study, k):
     for x, label in zip(col, ("Ref.", *MODELS)):
         color = STYLES[label][0] if label in STYLES else REF_COLOR
         ax.text(x, .89, label, ha="center", weight="bold", color=color, fontsize=8.8)
-    for y, stem, title in ((.68, "kz", "L29 vertical stiffness (kN/m)"), (.26, "fz", "J497 net vertical force (kN)")):
+    for y, stem, title in ((.68, "kz", "L29 vertical stiffness (kN/m)"), (.26, "fz", "J1069 net vertical force (kN)")):
         ax.text(.0, y, title, fontsize=9.2)
         values = [pts.loc["GNN", stem+"_true"], *[pts.loc[m, stem+"_pred"] for m in MODELS]]
         departures=np.abs(np.asarray(values[1:])-values[0])
@@ -432,7 +461,7 @@ def detail_page(study, task, k):
     fig = plt.figure(figsize=(8.27, 11.69))
     mesh_name = f"initial mesh + {k} {'element' if k==1 else 'elements'} per span" if k else "initial mesh"
     atlas_header(fig, f"{DISPLAY[task]} · {mesh_name}",
-                 "Scaffold 0789   ·   Ledger F5   ·   Applied force 1 kN down at J497   ·   Self-weight included")
+                 "Scaffold 0789   ·   Ledger F5   ·   Applied force 1 kN down at J1069   ·   Self-weight included")
     left, width = .157, .716
     if task == "forward":
         blocks = [(.76, .115, "Vertical displacement (mm)"), (.602, .115, "Signed vertical displacement error (mm)")]
@@ -467,7 +496,7 @@ def detail_page(study, task, k):
     if task == "inverse":
         footer.extend([
             f"EI NRMSE and NMAE (%) use element lengths as weights and the initial ledger rigidity range ({study.rigidity_range:.5f} kN m²) as the divisor.",
-            "Figure 15 uses the reference RMS rigidity of each span instead. The signed force at J497 includes self-weight.",
+            "Figure 15 uses the reference RMS rigidity of each span instead. The signed force at J1069 includes self-weight.",
         ])
     if study.metrics.loc[(study.metrics.task == task) & (study.metrics.k == k), "eq_loss"].isna().any():
         footer[0] += " A dash means no eligible equations."

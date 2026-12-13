@@ -10,6 +10,7 @@
     "Uz diagram": 8150,
     "Uz reference diagram": 8150,
     "EI metrics": 2000,
+    "relative RMS rigidity": 1000,
     "point references and coordinate": 150,
     "point predictions at checkpoint precision": 100,
     "working load plus local gravity": 50,
@@ -17,7 +18,7 @@
     "EI reference diagram": 4025
   },
   "max_roundoff": {
-    "normalizers": 3.552713678800501e-15,
+    "normalizers": 0.0,
     "all-node displacement metrics": 8.526512829121202e-14,
     "all-node EQ": 2.220446049250313e-16,
     "per-component equation counts": 0.0,
@@ -25,7 +26,8 @@
     "signed Uz diagram": 7.105427357601002e-15,
     "Uz diagram": 7.105427357601002e-15,
     "Uz reference diagram": 3.552713678800501e-15,
-    "EI metrics": 4.547473508864641e-13,
+    "EI metrics": 5.684341886080801e-13,
+    "relative RMS rigidity": 8.526512829121202e-14,
     "point references and coordinate": 0.0,
     "point predictions at checkpoint precision": 0.0,
     "working load plus local gravity": 0.0,
@@ -36,45 +38,45 @@
     "0": {
       "forward nrmse_pct": {
         "model": "HHH+Phy",
-        "value": 4.338034989706412
+        "value": 4.360560180196803
       },
       "forward eq_loss": {
-        "model": "HHH+Phy",
-        "value": 1.5446154508482876e-05
+        "model": "HH",
+        "value": 1.804592362556076e-05
       },
       "inverse nrmse_pct": {
-        "model": "H",
-        "value": 1.433865158268415
+        "model": "HHH+Phy",
+        "value": 1.0789720118869452
       },
       "inverse eq_loss": {
         "model": "HHH+Phy",
-        "value": 0.0039580485391672
+        "value": 0.0042174797888567
       },
       "inverse ei_relative_rms_pct": {
         "model": "HHH",
-        "value": 6.015812474873177
+        "value": 6.018075255489153
       }
     },
     "9": {
       "forward nrmse_pct": {
         "model": "HHH",
-        "value": 15.87735002641848
+        "value": 17.134461393322965
       },
       "forward eq_loss": {
         "model": "H",
-        "value": 0.0009178792990111
+        "value": 0.0015198649672504
       },
       "inverse nrmse_pct": {
-        "model": "HHH",
-        "value": 0.5141805567561247
+        "model": "HHH+Phy",
+        "value": 1.852179644895139
       },
       "inverse eq_loss": {
         "model": "HHH",
-        "value": 0.0166532941388089
+        "value": 0.0172729930168213
       },
       "inverse ei_relative_rms_pct": {
         "model": "HH",
-        "value": 17.281189860136305
+        "value": 17.53399207825178
       }
     }
   },
@@ -240,7 +242,7 @@
       "My": 122
     }
   ],
-  "uz_native_range_mm": 23.34873007724231,
+  "uz_native_range_mm": 23.34873007421577,
   "ei_native_range_kNm2": 0.2224461521199549,
   "mesh_levels": 10,
   "region_model_rows": 1000,

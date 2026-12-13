@@ -18,7 +18,8 @@ def main(data, native):
             assert beam.sum()==40+9*level and len(selected)==41+9*level
             assert fields["native_joint"][selected].sum()==41
             assert fields["forward_mask"][selected,1].all() and fields["beam_mask"][beam,1].all()
-            assert np.sum(fields["working_load"]!=0)==1 and (fields["working_load"][fields["joint_ids"]=="J497"]==1).all()
+            assert fields["joint_ids"][fields["working_load"]!=0].tolist()==["J1069"]
+            assert fields["working_load"][fields["joint_ids"]=="J1069"].item()==1
             groups=pd.read_csv(data/f"groups_{suffix}.csv")
             assert len(groups)==20 and len(groups[groups.relation.eq("long_ledger")])==2
             key_to_ids={name:i for i,name in enumerate(fields["joint_ids"])}

@@ -8,6 +8,7 @@
 \usepackage{amsmath,amssymb,graphicx,booktabs,array,microtype,xurl}
 \usepackage{color}
 \definecolor{modelGNN}{rgb}{0.874510,0.878431,0.882353}
+\definecolor{modelHH}{rgb}{0.843137,0.901961,0.858824}
 \definecolor{modelHHH}{rgb}{0.890196,0.866667,0.929412}
 \newcommand{\bestresult}[2]{\begingroup\setlength{\fboxsep}{.65pt}\kern-\fboxsep\colorbox{#1}{\textcolor{black}{\bfseries #2}}\kern-\fboxsep\endgroup}
 \usepackage[hidelinks]{hyperref}
@@ -67,7 +68,7 @@ We ran all four examples after extracting the package in a separate directory. A
 \noindent\textbf{Selection of the examples.} The test sets shared 120 cases. We excluded cases with self-weight alone and those from layout~0789, which we examine in Section~2. After evaluation, we ranked the remaining 99 cases in ascending order of HHH+Phy NRMSE for each of \(U_x,U_z,R_y,EI,K_{Uz}\) and \(S_z\). We averaged the six percentile ranks and took the first four distinct layouts in that order. The procedure is documented in \path{manuscript_studies/Heldout_examples/selection_notes.md}. Section~\ref{supp:evidence-accuracy} compares the models across the full test sets.
 \clearpage
 \section{Checking the ledger refinement and local substitutions}
-On layout~0789 we applied self-weight and a single 1~kN downward force at J497 on the front ledger. At each step we split the longest element in each of its nine spans in half, choosing the leftmost in a tie. The original case, ten controlled meshes, comparison fields and scripts are in \path{manuscript_studies/Ledger_study}. The span and whole-ledger results are in \path{manuscript_studies/Ledger_Refinement_Profiles.pdf}. From the ledger directory, run the following commands to score the archived fields and repeat the eight finest-mesh substitutions.
+On layout~0789 a 1~kN downward working load acts at transom offset J1069 in addition to self-weight. Lashing L371 transmits the force to J497 on front ledger F5. Each refinement bisects the longest element in each of the nine spans, choosing the leftmost in a tie. The source case, ten meshes, results and scripts are in \path{manuscript_studies/Ledger_study}. See \path{manuscript_studies/Ledger_Refinement_Profiles.pdf} for the profiles and scores. From the ledger directory, run
 {\small
 \begin{verbatim}
 python replay_portable.py --from-archive --output replayed/archived
@@ -77,24 +78,24 @@ To rerun the ten selected checkpoints on all ten meshes, use
 {\small\begin{verbatim}
 python replay_portable.py --output replayed/data
 \end{verbatim}}
-The \verb|--from-archive| option checks the scoring alone. Rerunning the models gave the same rankings on all ten meshes across 100 model evaluations and 50 inverse reconstruction solves. The displacement and rigidity errors agreed to the stored precision in all 1,000 span and whole-ledger records. The largest difference in EQ was \(1.15\times10^{-7}\).
+The \verb|--from-archive| option checks the scoring alone. Rerunning the models gave the same rankings on all ten meshes across 100 model evaluations and 50 inverse reconstruction solves. The displacement and rigidity errors agreed to the stored precision in all 1,000 span and whole-ledger records. The largest difference in EQ was \(1.14\times10^{-7}\).
 
-The substitution table identifies the source of the vertical stiffness at L29 and the force at J497. All other estimates come from the model supplying the beam rigidities. On the finest mesh we score displacement at all 122 ledger joints. The denominator is the original FEM displacement range of 23.349~mm, from $-21.258$~mm at J497 to $+2.091$~mm at J713.
+The substitutions vary the vertical stiffness of L29 and the net vertical force at J1069. The reference force includes 1.78~N of self-weight at J1069. We score the reconstruction at all 122 ledger joints on the finest mesh. The original FEM displacement range is 23.349~mm, from $-21.258$~mm at J497 to $+2.091$~mm at J713.
 
 The ledger profiles divide rigidity RMSE and MAE by the original ledger's $EI$ range. Manuscript Fig.~15 divides RMSE by each span's length-weighted RMS rigidity (Section~2.4). For forward EQ, the original ledger supplies 41 moment balances and the finest mesh supplies 122 moment and 81 vertical-force balances (manuscript Fig.~14).
 
 \begin{table}[ht]\centering
-\caption{Finest-mesh reconstructions with all estimates from HH except for the two inputs shown. Highlighted values identify the sag closest to the FEM value of 21.26~mm and the lowest ledger NRMSE among the four substitutions.}
+\caption{Finest-mesh reconstructions with all other estimates from HH. Shading identifies the sag closest to the FEM value of 21.26~mm and the lowest ledger NRMSE in these four solves.}
 \begin{tabular}{@{}llrr@{}}
 \toprule
-L29 stiffness from & J497 force from & J497 sag (mm) & Ledger NRMSE (\%)\\\midrule
-HH & HH & 18.38 & 4.25\\
-HHH & HH & 19.46 & 2.79\\
-HH & HHH & 20.31 & 1.72\\
-HHH & HHH & \bestresult{modelHHH}{21.50} & \bestresult{modelHHH}{0.90}\\\bottomrule
+L29 stiffness from & J1069 force from & J497 sag (mm) & Ledger NRMSE (\%)\\\midrule
+HH & HH & \bestresult{modelHH}{25.20} & \bestresult{modelHH}{5.16}\\
+HHH & HH & 27.39 & 8.16\\
+HH & HHH & 14.38 & 9.89\\
+HHH & HHH & 15.63 & 8.17\\\bottomrule
 \end{tabular}
 \end{table}
-With beam rigidities fixed at their HH values, substituting both HHH estimates gives the closest fit. The excess downward force partly compensates for the stiff lashing. The reciprocal test starts with HHH and inserts the HH estimates. Each substitution requires a new FEM solve. Both models use supervision alone. The comparison between HHH and HHH+Phy on the original meshes and the refined ledger tests the effect of equilibrium training.
+HH overestimates the sag at J497. Using the softer HHH lashing increases the sag further, whereas using the smaller HHH force reduces it below the FEM value. In the reciprocal test, substituting both HH estimates into the HHH reconstruction lowers ledger NRMSE from 8.24\% to 4.91\%. Each row requires a separate FEM solve. Both models use supervision alone.
 
 All supplied hierarchical models update the active relation families in parallel. A future study could train a level-wise model on the same data, passing the local joint updates to spans and then to whole members.
 \clearpage

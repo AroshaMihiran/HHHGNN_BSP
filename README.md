@@ -17,7 +17,7 @@ The section numbers below refer to [Readme.pdf](Supplementary_Materials/Readme.p
 | §3 · pp. 4–10 | How accurate are the models across the original test sets? | [Forward scores](Supplementary_Materials/evidence/data/forward_parity_metrics.csv) · [Inverse scores](Supplementary_Materials/evidence/data/inverse_parity_metrics.csv) · [Training curves](Supplementary_Materials/evidence/data/training_curves.csv) · [Plots and checks](Supplementary_Materials/evidence/README.md) |
 | §4 · p. 10 | How much time did training and prediction take? | [Training costs](Supplementary_Materials/evidence/data/training_costs.csv) · [Timing summary](Supplementary_Materials/evidence/data/runtime_summary.csv) · [Computing environment](Supplementary_Materials/evidence/data/runtime_environment.csv) |
 
-The four [illustrative layouts](Supplementary_Materials/manuscript_studies/Heldout_examples/selection_notes.md) are shared by both test sets. The accuracy tables cover all 1,393 forward and 1,418 inverse test cases. The mesh study follows a separate layout, 0789, under a fixed load as the ledger grows from 40 to 121 elements.
+The four [illustrative layouts](Supplementary_Materials/manuscript_studies/Heldout_examples/selection_notes.md) are shared by both test sets. The accuracy tables cover all 1,393 forward and 1,418 inverse test cases. The mesh study follows a separate layout, 0789, under a 1 kN downward working load at transom–ledger offset J1069 and self-weight. Lashing L371 transfers the load to J497 on the ledger, which grows from 40 to 121 elements.
 
 ## Reproduce a prediction
 

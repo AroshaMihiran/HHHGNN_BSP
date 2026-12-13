@@ -1,10 +1,10 @@
 # Mesh refinement of loaded ledger F5, layout 0789
 
-The manuscript follows the same nine spans from their original 40 elements to 121 elements. Figures 12 and 13 show the vertical displacement and prediction or reconstruction error. Figure 14 compares the whole-ledger errors. Figure 15 follows the nine span rigidities, the stiffness of L29 and the force at J497. The detailed values for each model and span appear in the 22-page profile atlas at figures/ledger_mesh_atlas.pdf.
+The manuscript follows the same nine spans from their original 40 elements to 121 elements. Figures 12 and 13 show the vertical displacement and prediction or reconstruction error. Figure 14 compares the whole-ledger errors. Figure 15 follows the nine span rigidities, the stiffness of L29 and the force at J1069. The detailed values for each model and span appear in the 22-page profile atlas at figures/ledger_mesh_atlas.pdf.
 
 ## Reading the experiment
 
-The scaffold is layout_0789_lc5, a geometry held out in both tasks. All controlled illustrations of this geometry in this edition use gravity and a single downward working force at J497. The refinement uses 1 kN at the crossing of front ledger F5 and standard J77, connected by lashing L29. Panel pressure is zero throughout the illustrated comparisons. The published test distributions use the original archived loads.
+The scaffold is layout_0789_lc5, a geometry held out in both tasks. A 1 kN working force acts downwards at transom joint J1069 in addition to self-weight. L371 ties the vertical movement of this joint to that of ledger joint J497 at the same crossing. L29 connects J497 to standard joint J77 with finite vertical stiffness. The force is evaluated at J1069. The reported ledger displacement includes J497 once, with no extra observation at the transom. Panel pressure is zero throughout the illustrated comparisons. The published test distributions use the original archived loads.
 
 The ledger has nine spans, initially divided into 4, 4, 6, 4, 5, 6, 3, 4 and 4 elements. At each step one element is split in each span. The original joints and material boundaries remain in place. The finest mesh has nine additional elements per span. All mesh levels share the loading point, supports, assigned member properties and spring stiffnesses. The 3.723613 kN scaffold weight is conserved. Its nodal distribution changes with subdivision.
 
@@ -12,7 +12,7 @@ The displacement profiles, NRMSE and NMAE use every joint in the span or ledger 
 
 In each span or over the entire ledger, the reference RMS rigidity is the square root of the length-weighted mean of the squared assigned rigidity values. The relative RMS error divides the physical RMSE by that reference RMS and multiplies by 100. The reference RMS for the whole ledger is 0.853285 kN m². The inverse detail sheets on pages 13–22 of the companion profiles retain the NRMSE and NMAE normalized by the original whole-ledger rigidity range of 0.222446 kN m².
 
-The assigned vertical stiffness of L29 is 44.8 kN/m. The reference force at J497 includes the downward working force and the joint's share of gravity. Model force estimates are signed, with upward positive. The inverse displacement curves come from solving the full scaffold with the predicted properties and free-joint vertical forces. Its diagnostic equilibrium loss is calculated using the original observed movements and the predictions, before that solve. The score is the sum of component-wise means of squared normalized residuals of eligible equilibrium equations. Each refinement uses all eligible equations at the current mesh density.
+The assigned vertical stiffness of L29 is 44.8 kN/m. The reference force at J1069 includes the downward working force and the joint's share of gravity. Model force estimates are signed, with upward positive. The inverse displacement curves come from solving the full scaffold with the predicted properties and free-joint vertical forces. Its diagnostic equilibrium loss is calculated using the original observed movements and the predictions, before that solve. The score is the sum of component-wise means of squared normalized residuals of eligible equilibrium equations. Each refinement uses all eligible equations at the current mesh density.
 
 ## Numerical records
 
@@ -21,8 +21,8 @@ The assigned vertical stiffness of L29 is 44.8 kN/m. The reference force at J497
 | ledger_metrics.csv | Per-span and whole-ledger errors for every model and mesh. Whole-member rows have span equal to `all`. For inverse rigidity, `ei_rmse_knm2` is the physical RMSE, `ei_reference_rms_knm2` is the regional reference RMS and `ei_relative_rms_pct` is their ratio in percent. The table also retains the ledger-range scores `ei_nrmse_pct` and `ei_nmae_pct`. |
 | ledger_profiles.csv | Observed and forward-predicted or inverse-reconstructed vertical displacement along the ledger in mm. |
 | ledger_ei_profiles.csv | Assigned and predicted flexural rigidity at every ledger element. |
-| ledger_points.csv | Assigned stiffness at L29 and net force at J497, predictions, signed errors and absolute percentage errors. |
-| crossing_substitutions_k09.csv | Eight FEM reconstructions using the HH or HHH predictions on the finest mesh. Each row identifies which model supplied the L29 vertical stiffness and J497 net force. |
+| ledger_points.csv | Assigned stiffness at L29 and net force at transom joint J1069, predictions, signed errors and absolute percentage errors. |
+| crossing_substitutions_k09.csv | Eight FEM reconstructions using the HH or HHH predictions on the finest mesh. Each row identifies which model supplied the L29 vertical stiffness and J1069 net force. |
 | ledger_spans.csv | Original boundaries and number of elements in each span at every refinement. |
 | fields_k00.npz through fields_k09.npz | Whole-scaffold FEM results, network outputs, inverse solutions and balance residuals. Field names and units are documented in model_fields.md. |
 | local_score_checks.json, native_graph_checks.csv | Independently reconstructed regional scores and comparisons against the original graph preprocessing. |

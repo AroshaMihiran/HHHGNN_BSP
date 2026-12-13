@@ -17,7 +17,7 @@
     // The supplied file is JSON produced by the numerical FEM audit.
     var audit = eval("(" + read("worked_case_audit.json") + ")");
     var rows = read("worked_joint_actions.csv").replace(/\r/g, "").split("\n");
-    var actions = {J77:{}, J497:{}};
+    var actions = {J77:{}, J497:{}, J1069:{}};
     for (var i = 1; i < rows.length; i++) {
         if (!rows[i]) { continue; }
         var c = rows[i].split(",");
@@ -34,6 +34,95 @@
     check(horizontalForce,actions.J497.Lashing[0]); check(force,actions.J497.Lashing[1]); check(moment,actions.J497.Lashing[2]);
     for (var n = 0; n < 3; n++) {check(actions.J77.Lashing[n],-actions.J497.Lashing[n]);}
 
+    if (audit.point_loads.length!==1 || audit.point_loads[0].joint!=="J1069" || audit.point_loads[0].kN!==1) {
+        throw new Error("This drawing represents the 1 kN transom-end load at J1069.");
+    }
+    check(actions.J497.Applied[1],-1000*ld.nodal_self_weight_kN);
+    for (var n=0; n<3; n++) {check(actions.J1069.L371[n],-actions.J497.Transom[n]);}
+
+    // Refresh the numbered master when available. This keeps the publication
+    // fonts, line styles, artboard and editable dimensions in the figure.
+    var template = job && job.template ? new File(job.template) :
+        new File(folder.parent + "/figures/Figure_8_worked_lashing_balance.ai");
+    if (!template.exists) {template = new File(folder+"/illustrator/Figure_8_worked_lashing_balance.ai");}
+    if (template.exists) {
+        var target=job ? new Folder(job.output) : new Folder(folder+"/regenerated");
+        if (!target.exists) target.create();
+        var destination=new File(target+"/Figure_8_worked_lashing_balance.ai");
+        if (destination.fsName===template.fsName) throw new Error("Choose a separate output folder.");
+        for(var z=0;z<app.documents.length;z++){
+            var docPath="";
+            try{docPath=app.documents[z].fullName.fsName;}catch(openError){}
+            if(docPath===template.fsName || docPath===destination.fsName)throw new Error("Close the input and output drawings before running this script.");
+        }
+        var keepSystem=app.coordinateSystem, drawing=null, saved=false;
+        try {
+            app.coordinateSystem=CoordinateSystem.DOCUMENTCOORDINATESYSTEM;
+            drawing=app.open(template);
+            var ar=drawing.artboards[0].artboardRect;
+            var labels=drawing.textFrames;
+            if(labels.length!==96 || Math.abs(ar[2]-ar[0]-558)>.1)throw new Error("A different artboard is open.");
+            function findFrame(x,y) {
+                var hit=null;
+                for(var q=0;q<labels.length;q++){
+                    var b=labels[q].geometricBounds;
+                    if(Math.abs((b[0]+b[2])/2-ar[0]-x)>4 || Math.abs(ar[1]-(b[1]+b[3])/2-y)>3)continue;
+                    if(hit!==null)throw new Error("Ambiguous label near "+x+", "+y);
+                    hit=labels[q];
+                }
+                if(hit===null)throw new Error("Missing label near "+x+", "+y);
+                return hit;
+            }
+            function setLabel(x,y,s,endX) {
+                var t=findFrame(x,y);
+                if(t.contents!==s) t.contents=s;
+                var b=t.geometricBounds;
+                var dx=endX+ar[0]-(b[0]+b[2])/2;
+                if(Math.abs(dx)>.05)t.translate(dx,0);
+            }
+            var bodyJoints=["J77","J497"];
+            var bodySources=[["Below","Above"],["Left","Right"]];
+            for(var row=0;row<2;row++){
+                var r=actions[bodyJoints[row]];
+                for(var axis=0;axis<3;axis++){
+                    var xs=axis===1?[328,381,425,467,505]:(axis===2?[61,116,166,218]:[338,393,443,495]);
+                    var digits=axis===1?2:3;
+                    var ty=(axis===1?123.5:300.5)+18*row;
+                    var values=[r[bodySources[row][0]][axis],r[bodySources[row][1]][axis],r.Lashing[axis],r.Transom[axis],r.Applied[axis]];
+                    check(values[0]+values[1]+values[2]+values[3]+values[4]+r.Reaction[axis],0);
+                    for(var col=0;col<xs.length;col++){
+                        var signText=signed(values[col],digits);
+                        var oldLabel=findFrame(xs[col],ty).contents;
+                        if(oldLabel.charAt(0)!==signText.charAt(0))throw new Error("A force or moment has reversed. Review its direction before publishing.");
+                        var suffix=(col===0?(row?" (l)":" (b)"):(col===1?(row?" (r)":" (a)"):""));
+                        setLabel(xs[col],ty,signText+suffix,xs[col]);
+                    }
+                }
+            }
+            setLabel(467,104.6,"L371",467);
+            setLabel(505,104.6,"Weight",505);
+            for(var q=0;q<labels.length;q++) {
+                var t=labels[q],b=t.geometricBounds;
+                if(t.contents==="Applied load")t.contents="Self-weight";
+                if(t.contents.indexOf("Relative vertical movement")===0)t.contents="Relative vertical movement  "+signed(1000*slip,3)+" mm";
+                if(t.contents.indexOf(" = ")===0 && t.contents.indexOf(" mm")>0) {
+                    var dz=(b[0]-ar[0]<105?st:ld).translation_m[2];
+                    t.contents=" = "+signed(1000*dz,3)+" mm";
+                }
+                if((t.contents==="u"||t.contents==="x,497")&&b[0]-ar[0]>185 && ar[1]-b[1]>75 && ar[1]-b[1]<92)t.translate(-35,4);
+            }
+            drawing.selection=null;
+            var op=new IllustratorSaveOptions();op.compressed=true;op.pdfCompatible=true;op.embedLinkedFiles=false;
+            drawing.saveAs(destination,op);
+            saved=true;
+            return "Saved "+destination.fsName+" with "+labels.length+" editable labels.";
+        } finally {
+            if(drawing && !saved)drawing.close(SaveOptions.DONOTSAVECHANGES);
+            app.coordinateSystem=keepSystem;
+        }
+    }
+    // Standalone construction is available when the master is absent.
+
     var W = 558, H = 334;
     var doc = app.documents.add(DocumentColorSpace.RGB, W, H);
     doc.rulerUnits = RulerUnits.Points;
@@ -41,7 +130,7 @@
     var regular = app.textFonts.getByName("TimesNewRomanPSMT");
     var bold = app.textFonts.getByName("TimesNewRomanPS-BoldMT");
     var ink = [33,34,34], grey = [102,105,105], pale = [163,168,169];
-    var timber = [240,235,218], edge = [94,85,68], transfer = [28,91,104];
+    var timber = [154,99,32], edge = [94,85,68], transfer = [136,22,48];
     var layer = doc.layers[0]; layer.name = "A \u2022 independent culm motions";
     function color(a) {var k = new RGBColor(); k.red=a[0];k.green=a[1];k.blue=a[2];return k;}
     function pt(x,y) {return [X+x,Y-y];}
@@ -168,7 +257,7 @@
     // Free bodies. All arrows are forces or end couples acting ON the joint.
     // Shift neighboring arrows apart for legibility. The numerical balance
     // below each sketch is evaluated in global coordinates at the joint.
-    var transom=[103,78,123], gravity=[137,90,40], beamColor=[56,56,54];
+    var transom=[188,55,46], gravity=[137,90,40], beamColor=[56,56,54];
     function termColor(k) {
         if (k===2) {return transfer;}
         if (k===3) {return transom;} if(k===4) {return gravity;}
@@ -181,7 +270,7 @@
     legendItem(7,"Beam end",beamColor);
     legendItem(75,"L29",transfer);
     legendItem(117,"L371",transom);
-    legendItem(169,"Applied load",gravity);
+    legendItem(169,"Self-weight",gravity);
     function actionArrow(pts,tone) {
         path(pts,tone,1.15,null,false);
         var n=pts.length, start=pts[n-2], tip=pts[n-1];
@@ -247,8 +336,8 @@
             freeBody(cx[j],y+64,joints[j],component);
         }
         var vertical=component===1;
-        var cols=vertical?[x+46,x+99,x+143,x+182,x+223]:[x+56,x+111,x+161,x+213];
-        var headings=["Below / left","Above / right","L29","L371","Applied"];
+        var cols=vertical?[x+46,x+99,x+143,x+185,x+223]:[x+56,x+111,x+161,x+213];
+        var headings=["Below / left","Above / right","L29","L371","Weight"];
         for (var k=0;k<cols.length;k++) {
             label(cols[k],y+(k<2?101:107),headings[k],8.5,regular,termColor(k),"center");
             if(k<2) label(cols[k],y+110,k===0?"(b) / (l)":"(a) / (r)",7.4,regular,termColor(k),"center");
