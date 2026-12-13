@@ -1,0 +1,254 @@
+{
+  "independent_scope": "FEM connectivity and span assignment, using every joint of the current mesh",
+  "checks": {
+    "normalizers": 2,
+    "all-node displacement metrics": 4000,
+    "all-node EQ": 1000,
+    "per-component equation counts": 3000,
+    "number of displacement observations": 1000,
+    "signed Uz diagram": 8150,
+    "Uz diagram": 8150,
+    "Uz reference diagram": 8150,
+    "EI metrics": 2000,
+    "point references and coordinate": 150,
+    "point predictions at checkpoint precision": 100,
+    "working load plus local gravity": 50,
+    "EI diagram at checkpoint precision": 4025,
+    "EI reference diagram": 4025
+  },
+  "max_roundoff": {
+    "normalizers": 3.552713678800501e-15,
+    "all-node displacement metrics": 8.526512829121202e-14,
+    "all-node EQ": 2.220446049250313e-16,
+    "per-component equation counts": 0.0,
+    "number of displacement observations": 0.0,
+    "signed Uz diagram": 7.105427357601002e-15,
+    "Uz diagram": 7.105427357601002e-15,
+    "Uz reference diagram": 3.552713678800501e-15,
+    "EI metrics": 4.547473508864641e-13,
+    "point references and coordinate": 0.0,
+    "point predictions at checkpoint precision": 0.0,
+    "working load plus local gravity": 0.0,
+    "EI diagram at checkpoint precision": 0.0,
+    "EI reference diagram": 1.1102230246251565e-16
+  },
+  "endpoints": {
+    "0": {
+      "forward nrmse_pct": {
+        "model": "HHH+Phy",
+        "value": 4.338034989706412
+      },
+      "forward eq_loss": {
+        "model": "HHH+Phy",
+        "value": 1.5446154508482876e-05
+      },
+      "inverse nrmse_pct": {
+        "model": "H",
+        "value": 1.433865158268415
+      },
+      "inverse eq_loss": {
+        "model": "HHH+Phy",
+        "value": 0.0039580485391672
+      },
+      "inverse ei_relative_rms_pct": {
+        "model": "HHH",
+        "value": 6.015812474873177
+      }
+    },
+    "9": {
+      "forward nrmse_pct": {
+        "model": "HHH",
+        "value": 15.87735002641848
+      },
+      "forward eq_loss": {
+        "model": "H",
+        "value": 0.0009178792990111
+      },
+      "inverse nrmse_pct": {
+        "model": "HHH",
+        "value": 0.5141805567561247
+      },
+      "inverse eq_loss": {
+        "model": "HHH",
+        "value": 0.0166532941388089
+      },
+      "inverse ei_relative_rms_pct": {
+        "model": "HH",
+        "value": 17.281189860136305
+      }
+    }
+  },
+  "whole_ledger_equation_counts": [
+    {
+      "k": 0,
+      "task": "forward",
+      "sampling": "all",
+      "Fx": 0,
+      "Fz": 0,
+      "My": 41
+    },
+    {
+      "k": 0,
+      "task": "inverse",
+      "sampling": "all",
+      "Fx": 41,
+      "Fz": 41,
+      "My": 41
+    },
+    {
+      "k": 1,
+      "task": "forward",
+      "sampling": "all",
+      "Fx": 0,
+      "Fz": 9,
+      "My": 50
+    },
+    {
+      "k": 1,
+      "task": "inverse",
+      "sampling": "all",
+      "Fx": 50,
+      "Fz": 50,
+      "My": 50
+    },
+    {
+      "k": 2,
+      "task": "forward",
+      "sampling": "all",
+      "Fx": 0,
+      "Fz": 18,
+      "My": 59
+    },
+    {
+      "k": 2,
+      "task": "inverse",
+      "sampling": "all",
+      "Fx": 59,
+      "Fz": 59,
+      "My": 59
+    },
+    {
+      "k": 3,
+      "task": "forward",
+      "sampling": "all",
+      "Fx": 0,
+      "Fz": 27,
+      "My": 68
+    },
+    {
+      "k": 3,
+      "task": "inverse",
+      "sampling": "all",
+      "Fx": 68,
+      "Fz": 68,
+      "My": 68
+    },
+    {
+      "k": 4,
+      "task": "forward",
+      "sampling": "all",
+      "Fx": 0,
+      "Fz": 36,
+      "My": 77
+    },
+    {
+      "k": 4,
+      "task": "inverse",
+      "sampling": "all",
+      "Fx": 77,
+      "Fz": 77,
+      "My": 77
+    },
+    {
+      "k": 5,
+      "task": "forward",
+      "sampling": "all",
+      "Fx": 0,
+      "Fz": 45,
+      "My": 86
+    },
+    {
+      "k": 5,
+      "task": "inverse",
+      "sampling": "all",
+      "Fx": 86,
+      "Fz": 86,
+      "My": 86
+    },
+    {
+      "k": 6,
+      "task": "forward",
+      "sampling": "all",
+      "Fx": 0,
+      "Fz": 54,
+      "My": 95
+    },
+    {
+      "k": 6,
+      "task": "inverse",
+      "sampling": "all",
+      "Fx": 95,
+      "Fz": 95,
+      "My": 95
+    },
+    {
+      "k": 7,
+      "task": "forward",
+      "sampling": "all",
+      "Fx": 0,
+      "Fz": 63,
+      "My": 104
+    },
+    {
+      "k": 7,
+      "task": "inverse",
+      "sampling": "all",
+      "Fx": 104,
+      "Fz": 104,
+      "My": 104
+    },
+    {
+      "k": 8,
+      "task": "forward",
+      "sampling": "all",
+      "Fx": 0,
+      "Fz": 72,
+      "My": 113
+    },
+    {
+      "k": 8,
+      "task": "inverse",
+      "sampling": "all",
+      "Fx": 113,
+      "Fz": 113,
+      "My": 113
+    },
+    {
+      "k": 9,
+      "task": "forward",
+      "sampling": "all",
+      "Fx": 0,
+      "Fz": 81,
+      "My": 122
+    },
+    {
+      "k": 9,
+      "task": "inverse",
+      "sampling": "all",
+      "Fx": 122,
+      "Fz": 122,
+      "My": 122
+    }
+  ],
+  "uz_native_range_mm": 23.34873007724231,
+  "ei_native_range_kNm2": 0.2224461521199549,
+  "mesh_levels": 10,
+  "region_model_rows": 1000,
+  "inverse_region_rows": 500,
+  "point_model_rows": 50,
+  "split": "layout_0789_lc5 is test/test. The point load is a new controlled condition; evidence from one geometry.",
+  "source_live_components_kN": {
+    "working": 11.763322,
+    "impact": 10.6215
+  }
+}

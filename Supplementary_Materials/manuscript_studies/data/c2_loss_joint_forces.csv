@@ -1,0 +1,3 @@
+layout,Load_Case,Joint_ID,has_putlog,restrain_U1,restrain_U2,restrain_U3,self_weight_kN,working_load_kN,impact_load_kN,React_F1_kN,React_F2_kN,React_F3_kN
+layout_0202_lc3,COMBO_SW_IL_WL,J1242,0,0,0,0,0.004541,2.0,0.0,0.0,0.0,0.0
+layout_0202_lc3,COMBO_SW_IL_WL,J72,1,1,1,0,0.003632,0.0,0.0,-0.0015627170726582327,1.3193449531338008e-05,0.0

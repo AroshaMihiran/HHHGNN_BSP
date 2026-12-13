@@ -1,0 +1,98 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{iftex}
+\ifPDFTeX\usepackage[T1]{fontenc}\else
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\fi
+\usepackage{amsmath,amssymb,graphicx,booktabs,array,microtype,xurl}
+\usepackage{color}
+\definecolor{modelGNN}{rgb}{0.874510,0.878431,0.882353}
+\definecolor{modelHHH}{rgb}{0.890196,0.866667,0.929412}
+\newcommand{\bestresult}[2]{\begingroup\setlength{\fboxsep}{.65pt}\kern-\fboxsep\colorbox{#1}{\textcolor{black}{\bfseries #2}}\kern-\fboxsep\endgroup}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Supplementary Materials and Reviewer Guide for the Bamboo Scaffold Study},pdfauthor={Arosha Abeyrathna, Xiyu Wei and Kam-Ming Mark Tam}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.45em}
+\setcounter{tocdepth}{1}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\contentsname}{Guide to the material}
+\begin{document}
+{\LARGE\bfseries Supplementary materials and reviewer guide\par}
+{\large Hierarchical Heterogeneous Hypergraph Learning for Forward Response Prediction and Inverse Identification of Bamboo Scaffolds\par}
+Arosha Abeyrathna, Xiyu Wei and Kam-Ming Mark Tam
+
+\tableofcontents
+\section{Reproducing a scaffold prediction}
+The four test cases in manuscript Fig.~16 illustrate forward prediction and inverse reconstruction. The package includes the input tables, archived FEM responses and ten selected checkpoints. The forward model predicts joint movements from the scaffold tables. The inverse model estimates properties and forces from observed movements. A separate FEM solve gives the shape implied by those estimates. For detailed errors, loads and support reactions, see \path{manuscript_studies/Heldout_examples/Full_scaffold_comparisons.pdf}. Section~2 of this guide covers the separate 1~kN example marked by diamonds in manuscript Fig.~9.
+
+Extract the supplementary archive and open a terminal in \path{Supplementary_Materials}. The tested environment used Python 3.13.13 on Windows. Installation and activation commands for Windows, macOS and Linux are given in \path{RUN_MODELS.md}. In a Python 3.13 virtual environment, install the dependencies and run the first example. Enter each command on one line.
+{\fontsize{9.6}{12}\selectfont
+\begin{verbatim}
+python -m pip install -r requirements.txt
+python run_models.py --layout examples/layout_0496_lc3 --models all --output results/0496
+python verify_outputs.py --case layout_0496_lc3 --results results/0496
+\end{verbatim}
+}
+The default CPU run writes tables and three figures to the output folder. Copies of the figures are in \path{examples/preview_0496}. For the other rows of Fig.~16, replace \path{layout_0496_lc3} with \path{layout_0902_lc6}, \path{layout_0306_lc7} or \path{layout_0918_lc5}. Use a separate output folder for each case.
+
+GNN uses a local graph. H distinguishes beams from lashings, HH adds span groups and HHH includes whole members as well. HHH+Phy uses the full hierarchy with an equilibrium penalty during training. The first layer in each hierarchical model uses beams and lashings. In layers two and three, all active relation families read the same joint states in parallel. Each joint combines their messages in one update (manuscript Section~2.2 and Fig.~5).
+\clearpage
+\subsection*{What the runner reads}
+\path{Joint_coordinate_FEM.csv} gives the coordinates, restraints and nodal loads. \path{Member.csv} defines the beams and their properties. \path{Link.csv} identifies the lashing endpoints and spring stiffnesses. The working loads in the joint table already include the pressure distributed from each plank to its supports. The examples use the recorded gravity combination of self-weight, working load and equivalent-static impact.
+
+For forward prediction from these three files alone, select \verb|--task forward --skip-reference|. For inverse identification, the default observations come from \path{Joint_results_FEM.csv}. To supply a different dense movement field, select \verb|--task inverse --observations| followed by the CSV path. Include one row for every joint with \path{Joint_ID}, \path{Disp_U1_m}, \path{Disp_U3_m} and \path{Rot_R2_rad}. The inverse network receives the recorded horizontal and vertical movements and in-plane rotation. The reconstruction also uses the prescribed properties, restraints and load components specified in Appendix~A of the paper.
+
+\subsection*{What to compare}
+\begin{tabular}{@{}p{.33\linewidth}p{.63\linewidth}@{}}
+\toprule
+File in the output folder & Quantity to inspect\\\midrule
+\path{forward_shapes.pdf} & Predicted deformed centrelines against the reference FEM shape. Drawing magnification is given on the figure.\\[2pt]
+\path{inverse_shapes.pdf} & FEM shapes reconstructed with each model's predicted properties and vertical forces.\\[2pt]
+\path{inverse_identification.pdf} & Predicted versus assigned flexural rigidity, vertical lashing stiffness and vertical net force over their eligible members, lashings and joints.\\[2pt]
+\path{accuracy.csv} & Counts, physical RMSE and percentage NRMSE. The denominator is the full test-partition reference range for that component.\\[2pt]
+\path{equilibrium.csv} & Dimensionless forward and inverse imbalance. The inverse residual uses predicted properties and forces at the observed movements, before reconstruction.\\\bottomrule
+\end{tabular}
+
+On layout~0496, the CPU run gives GNN a vertical-displacement RMSE of 3.09~mm across 1,210 scored joints. This is 0.702\,\% of the test range, compared with 0.701\,\% in the archived GPU results. The CSV files report values and units for each joint, beam and lashing. At a free vertical coordinate, subtract the assigned self-weight from the predicted net force to estimate the combined working and impact load. At a restraint, subtract the known applied force to estimate the reaction. Upward is positive.
+
+We ran all four examples after extracting the package in a separate directory. Across 160 comparisons with archived scores, the largest differences were 0.0126 percentage points in NRMSE and \(4.6\times10^{-5}\) in EQ. See \path{RUN_MODELS.md} for the tolerances.
+
+\noindent\textbf{Selection of the examples.} The test sets shared 120 cases. We excluded cases with self-weight alone and those from layout~0789, which we examine in Section~2. After evaluation, we ranked the remaining 99 cases in ascending order of HHH+Phy NRMSE for each of \(U_x,U_z,R_y,EI,K_{Uz}\) and \(S_z\). We averaged the six percentile ranks and took the first four distinct layouts in that order. The procedure is documented in \path{manuscript_studies/Heldout_examples/selection_notes.md}. Section~\ref{supp:evidence-accuracy} compares the models across the full test sets.
+\clearpage
+\section{Checking the ledger refinement and local substitutions}
+On layout~0789 we applied self-weight and a single 1~kN downward force at J497 on the front ledger. At each step we split the longest element in each of its nine spans in half, choosing the leftmost in a tie. The original case, ten controlled meshes, comparison fields and scripts are in \path{manuscript_studies/Ledger_study}. The span and whole-ledger results are in \path{manuscript_studies/Ledger_Refinement_Profiles.pdf}. From the ledger directory, run the following commands to score the archived fields and repeat the eight finest-mesh substitutions.
+{\small
+\begin{verbatim}
+python replay_portable.py --from-archive --output replayed/archived
+python crossing_substitutions.py --output replayed/crossings.csv
+\end{verbatim}}
+To rerun the ten selected checkpoints on all ten meshes, use
+{\small\begin{verbatim}
+python replay_portable.py --output replayed/data
+\end{verbatim}}
+The \verb|--from-archive| option checks the scoring alone. Rerunning the models gave the same rankings on all ten meshes across 100 model evaluations and 50 inverse reconstruction solves. The displacement and rigidity errors agreed to the stored precision in all 1,000 span and whole-ledger records. The largest difference in EQ was \(1.15\times10^{-7}\).
+
+The substitution table identifies the source of the vertical stiffness at L29 and the force at J497. All other estimates come from the model supplying the beam rigidities. On the finest mesh we score displacement at all 122 ledger joints. The denominator is the original FEM displacement range of 23.349~mm, from $-21.258$~mm at J497 to $+2.091$~mm at J713.
+
+The ledger profiles divide rigidity RMSE and MAE by the original ledger's $EI$ range. Manuscript Fig.~15 divides RMSE by each span's length-weighted RMS rigidity (Section~2.4). For forward EQ, the original ledger supplies 41 moment balances and the finest mesh supplies 122 moment and 81 vertical-force balances (manuscript Fig.~14).
+
+\begin{table}[ht]\centering
+\caption{Finest-mesh reconstructions with all estimates from HH except for the two inputs shown. Highlighted values identify the sag closest to the FEM value of 21.26~mm and the lowest ledger NRMSE among the four substitutions.}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+L29 stiffness from & J497 force from & J497 sag (mm) & Ledger NRMSE (\%)\\\midrule
+HH & HH & 18.38 & 4.25\\
+HHH & HH & 19.46 & 2.79\\
+HH & HHH & 20.31 & 1.72\\
+HHH & HHH & \bestresult{modelHHH}{21.50} & \bestresult{modelHHH}{0.90}\\\bottomrule
+\end{tabular}
+\end{table}
+With beam rigidities fixed at their HH values, substituting both HHH estimates gives the closest fit. The excess downward force partly compensates for the stiff lashing. The reciprocal test starts with HHH and inserts the HH estimates. Each substitution requires a new FEM solve. Both models use supervision alone. The comparison between HHH and HHH+Phy on the original meshes and the refined ledger tests the effect of equilibrium training.
+
+All supplied hierarchical models update the active relation families in parallel. A future study could train a level-wise model on the same data, passing the local joint updates to spans and then to whole members.
+\clearpage
+\input{evidence}
+\end{document}

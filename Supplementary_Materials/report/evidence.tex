@@ -1,0 +1,85 @@
+\section{Accuracy on the original test meshes}
+\label{supp:evidence-accuracy}
+
+The test sets cover 150 held-out layouts per task, with 1,393 forward cases and 1,418 inverse cases. Figures~S1, S2 and S4 extend manuscript Fig.~C.1 to all five models. Cell colour shows the number of observations. The dashed diagonal marks exact agreement. Highlights use grey for GNN, orange for H, green for HH, violet for HHH and deep blue for HHH+Phy. Stiffness axes use logarithmic spacing and signed axes use inverse hyperbolic sine spacing. Ticks and \(R^2\) refer to physical values.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth,height=.72\textheight,keepaspectratio]{../evidence/figures/Figure_S1_parity_forward.pdf}
+\caption{Forward prediction at the FEM joints. Each row covers 575,278 horizontal displacements, 966,812 vertical displacements and 966,812 rotations. Column limits and cell boundaries are fixed across models. Highlights identify the highest \(R^2\) for each movement. For rotation, HHH scores 0.9870 and HHH+Phy scores 0.9865. Span grouping gives the largest gain in vertical displacement and rotation.}
+\label{supp:forward-parity}
+\end{figure}
+\clearpage
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth,height=.84\textheight,keepaspectratio]{../evidence/figures/Figure_S2_parity_rigidity.pdf}
+\caption{Inverse prediction of axial and flexural rigidity against the assigned FEM properties. Each column covers the same 945,014 beam elements from standards, ledgers and in-plane braces. Transom rigidities are prescribed. Highlights identify the highest \(R^2\) for each rigidity.}
+\label{supp:rigidity-parity}
+\end{figure}
+\clearpage
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth,height=.84\textheight,keepaspectratio]{../evidence/figures/Figure_S3_parity_lashing.pdf}
+\caption{Inverse prediction of spring stiffness for horizontal translation, vertical translation and rotation. Each column pools 121,590 finite stiffnesses over the eligible lashing types. Highlights identify the highest \(R^2\) for each stiffness. The two rotational clusters reflect the assigned stiffness ranges at different crossings.}
+\label{supp:lashing-parity}
+\end{figure}
+\clearpage
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth,height=.84\textheight,keepaspectratio]{../evidence/figures/Figure_S4_parity_force.pdf}
+\caption{Inverse prediction of net nodal forces. The horizontal comparison covers 41,612 longitudinally restrained joints, and the vertical comparison covers all 1,314,074 joints. Highlights identify the highest \(R^2\) for each component. The FEM net force equals the applied load at a free coordinate and includes the reaction at a restraint.}
+\label{supp:force-parity}
+\end{figure}
+\clearpage
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth,height=.82\textheight,keepaspectratio]{../evidence/figures/Figure_S5_learning_histories.pdf}
+\caption{Supervised training and validation errors on the normalized target scales. Circles mark the selected checkpoints. The forward and inverse curves also appear in manuscript Figs.~C.2 and C.4, respectively. Each task has its own output components and vertical scale.}
+\label{supp:histories}
+\end{figure}
+\clearpage
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.96\linewidth,height=.66\textheight,keepaspectratio]{../evidence/figures/Figure_S6_equilibrium_and_support_histories.pdf}
+\caption{Equilibrium and displacement constraints during fitting. (a) Forward HHH+Phy equilibrium from activation at epoch 230. (b) Validation equilibrium at the five forward checkpoints. (c) Inverse HHH+Phy validation equilibrium from epoch 1 and training equilibrium from epoch 62. (d) Validation equilibrium at the five inverse checkpoints. Panels (a,b) correspond to manuscript Fig.~C.3 and (c,d) to Fig.~C.5. (e,f) Forward HHH+Phy displacement penalties at ground and putlog restraints. The band shows when the equilibrium weight increases. Open circles identify selected HHH+Phy checkpoints on paired training and validation curves.}
+\label{supp:constraint-histories}
+\end{figure}
+
+All five inverse runs recorded validation equilibrium at every epoch. Only HHH+Phy included it in the objective. For the four supervised forward models, equilibrium was evaluated after training. Panel (b) compares all five selected checkpoints on the 1,444 original validation cases. As in the training log, we averaged squared normalized residuals for each component within a batch, averaged the six batches equally, then summed the three component means. For HHH+Phy the replay gave \(1.95669\times10^{-4}\) against \(1.95667\times10^{-4}\) in the log.
+
+From epoch one, forward HHH+Phy penalized nonzero horizontal and vertical displacement at ground restraints and horizontal displacement at longitudinally restrained putlogs. Panels (e,f) report these squared errors on the standardized displacement scale.
+\clearpage
+
+\paragraph{Reproducing the accuracy plots.}
+For the forward GNN, H and HH, we evaluated the saved weights on the original graphs using the CUDA matrix-product precision recorded for the study. For forward HHH and HHH+Phy and all inverse models we used the original prediction exports. Observation counts match the manuscript tables for every target. Against the independent checkpoint replay used for those tables, the largest absolute differences in \(R^2\) are 0.00006 forward and 0.00138 inverse. The cell counts, distribution scales, RMSE, MAE, NRMSE and \(R^2\) accompany the figures under \path{evidence/data}.
+
+\section{Computation and resources}
+\label{supp:evidence-timing}
+
+All ten training runs used a workstation with an Intel Core Ultra 9 275HX processor, 64~GB of installed RAM and an NVIDIA GeForce RTX 5090 Laptop GPU with 24~GB of dedicated memory. Training used Windows 11, PyTorch 2.11.0 with CUDA 12.8, and PyTorch Geometric 2.7.0. We timed one network pass from a normalized graph already on the GPU to the complete set of predictions for that scaffold. This excludes graph construction, transfers and the FEM solve. Table~\ref{supp:training-cost} reports training and validation time for each complete run, including epochs after the selected checkpoint. Runtime and checkpoint records for each model are in \path{evidence/data}.
+
+\begin{table}[!htbp]\centering
+\caption{Recorded training cost and GPU prediction time. Highlights mark the fastest pass in each task and the shortest 500-epoch inverse run. Forward epoch counts vary. Pass times are medians of twelve per-scaffold medians. For each graph we randomized model order, warmed up with five passes and timed twenty more with synchronization at both ends. Times exclude loading, graph preparation, transfers and output conversion.}
+\label{supp:training-cost}
+\begin{tabular}{@{}lrrr@{\quad}rrr@{}}
+\toprule
+&\multicolumn{3}{c}{Forward}&\multicolumn{3}{c}{Inverse}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Model & Epochs & Hours & Time per pass (ms) & Epochs & Hours & Time per pass (ms)\\
+\midrule
+GNN &458&5.80&\bestresult{modelGNN}{1.80}&500&\bestresult{modelGNN}{20.03}&\bestresult{modelGNN}{2.02}\\
+H &820&11.08&6.41&500&21.29&6.89\\
+HH &1,000&15.84&6.87&500&21.73&6.76\\
+HHH &1,000&11.49&6.93&500&23.29&7.15\\
+HHH+Phy &1,000&17.84&6.97&500&48.05&6.98\\
+\bottomrule
+\end{tabular}\end{table}
+
+For the comparison with FEM, we used a separate timing session on the same twelve cases, sampled across the range of joint counts shared by the two test partitions (264--1,696 joints). The CPU assembled and factorized the FEM stiffness matrix, solved four basic load vectors and formed eight load combinations. The graph model predicted one gravity combination. For each scaffold we took the median of three CPU runs and twenty synchronized GPU passes. The FEM workflow took a median of 0.576~s, with an interquartile range of 0.420--0.799~s. Creating and normalizing the forward graph from in-memory tables took 0.343~s, followed by 8.68~ms for HHH+Phy. For inverse prediction, graph preparation took 0.212~s and the network pass took 9.17~ms. The differences from Table~\ref{supp:training-cost} reflect separate timing sessions.
+
+We calculated a forward time ratio for each scaffold by dividing its median FEM time by the sum of its median graph-preparation and network-pass times. Across the twelve scaffolds the median ratio was 1.65 (interquartile range 1.59--1.76), corresponding to a median time reduction of 39.4\,\%. If a normalized graph was already on the GPU, the median ratio to the forward pass alone was 72.4. Both comparisons exclude file access, device transfers and result export. The speed ratios apply to the two workflows described above. The inverse graph and pass together took a median of 0.222~s. This excludes acquiring the response observations and solving a further FEM problem if a reconstructed shape is required. We did not benchmark an iterative inverse solver.
+
+Across twelve new families of ten configurations each, generating geometry, materials and loads in memory took a median of 25.7~ms per configuration. End-to-end timing is unavailable for the original dataset. The files \path{case_costs.csv} and \path{ten_checkpoint_passes.csv} give the individual timings.

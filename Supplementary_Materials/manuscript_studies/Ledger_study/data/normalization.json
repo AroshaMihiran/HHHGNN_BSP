@@ -1,0 +1,10 @@
+{
+  "uz_range_mm": 23.348730077242312,
+  "ei_range_knm2": 0.2224461521199549,
+  "normalization": "range-normalized scores use fixed native whole-ledger ranges; relative RMS rigidity errors use the length-weighted reference RMS for each region",
+  "profiles": "signed vertical response on the full current mesh; positive Z up",
+  "displacement_population": "all distinct ledger joints on the current mesh, including the endpoints of the selected region",
+  "rigidities": "ei_rmse_knm2 and ei_mae_knm2 use physical EI and element-length weights. Figure 15 uses ei_relative_rms_pct = 100 * ei_rmse_knm2 / ei_reference_rms_knm2. The reference RMS uses the assigned EI and element lengths within the indicated span or the entire ledger. The supplemental ei_nrmse_pct and ei_nmae_pct use ei_range_knm2 as the denominator.",
+  "equilibrium": "sum of component means of original squared normalized residuals; all valid current joints plus eligible inverse groups intersecting those joints; each group appears once per region; no rows means unavailable",
+  "point": "signed inferred vertical net nodal force including gravity, and finite vertical lashing stiffness"
+}

@@ -1,0 +1,12 @@
+\documentclass[11pt,border=2pt]{standalone}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\(\displaystyle
+\begin{aligned}
+\alpha_{if}^s&=\operatorname{softmax}_{f\in\mathcal F_i^s}
+ \frac{Q(\boldsymbol{h}_i^s)^\mathrm{T}[K(\boldsymbol{a}_{if}^s)+\boldsymbol{b}_f^{\rm att}]}{\sqrt{16}},\\
+ \boldsymbol{h}_i^{s+1}&=\mathrm{LN}_{N,s}\!\left[\boldsymbol{h}_i^s+
+ O\!\left(\sum_{f\in\mathcal F_i^s}\alpha_{if}^sV(\boldsymbol{a}_{if}^s)\right)\right].
+\end{aligned}
+\)
+\end{document}

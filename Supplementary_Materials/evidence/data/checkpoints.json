@@ -1,0 +1,122 @@
+[
+  {
+    "task": "forward",
+    "label": "M1",
+    "checkpoint": "forward/A1_graph/model_best.pt",
+    "sha256": "1b015b6a1f1d1fc2aae8c5f08de0d248f7a1efd8d5660e7c53356ee7038c6f59",
+    "selected_epoch": 205,
+    "seed": 0,
+    "split_fingerprint": "0cefc944b0",
+    "inference_file": "forward/A1_graph/model.pt",
+    "inference_sha256": "e8f66dbcac1ed16fe656f5631ec6fe6fd1f38f0315a4db5477c8ca519675e935",
+    "best_weights_equal_inference_export": true
+  },
+  {
+    "task": "forward",
+    "label": "M3",
+    "checkpoint": "forward/A3_hetero_base/model_best.pt",
+    "sha256": "f0a0fa2394c0ca5c7d80adce6c73f74301627a035a61486ff2e453fb40022370",
+    "selected_epoch": 613,
+    "seed": 0,
+    "split_fingerprint": "0cefc944b0",
+    "inference_file": "forward/A3_hetero_base/model.pt",
+    "inference_sha256": "39f363e760cac00857b910f7e000d380768dedf3e0f73b994a9b5b910ec5859c",
+    "best_weights_equal_inference_export": true
+  },
+  {
+    "task": "forward",
+    "label": "M4",
+    "checkpoint": "forward/A4_hetero_base_bay/model_best.pt",
+    "sha256": "ed56c5b11fdff1f509a5c8ff3654f83040bab36ec8bb80276b55997d4974c4f6",
+    "selected_epoch": 999,
+    "seed": 0,
+    "split_fingerprint": "0cefc944b0",
+    "inference_file": "forward/A4_hetero_base_bay/model.pt",
+    "inference_sha256": "fc1892105e5f7cbe8b275f6507d1c9a0df3ad0dd2154ca3e4d706379b7d7146b",
+    "best_weights_equal_inference_export": true
+  },
+  {
+    "task": "forward",
+    "label": "M5",
+    "checkpoint": "forward/A5_hetero_full/model_best.pt",
+    "sha256": "03fa79ae5a7b6829159ed5cb64abec19d62fc55f4f43685f28e6ebf2baeec199",
+    "selected_epoch": 1000,
+    "seed": 0,
+    "split_fingerprint": "0cefc944b0",
+    "inference_file": "forward/A5_hetero_full/model.pt",
+    "inference_sha256": "f46079da9eb5bb53e7c62baef7bd9bec10cf0c4297bc083dd0297a3bc24ddf18",
+    "best_weights_equal_inference_export": true
+  },
+  {
+    "task": "forward",
+    "label": "M7",
+    "checkpoint": "forward/A7_hetero_full_phys/model_best.pt",
+    "sha256": "25d5db1eb43519f53bdf06113f54e7c305e27f710e3ec9987a8fed51563a86a3",
+    "selected_epoch": 1000,
+    "seed": 0,
+    "split_fingerprint": "0cefc944b0",
+    "inference_file": "forward/A7_hetero_full_phys/model.pt",
+    "inference_sha256": "b85d939f1924dd81b287fe46817bf1419a2806981c6237a4328b0019746483f1",
+    "best_weights_equal_inference_export": true
+  },
+  {
+    "task": "inverse",
+    "label": "M'1",
+    "checkpoint": "inverse/A1_graph/model_best.pt",
+    "sha256": "f55ed85db4947d4114eaf8acea92455d9b78a83433c827aa79837b1c9b755d53",
+    "selected_epoch": 485,
+    "seed": 0,
+    "split_fingerprint": "c393df66cc",
+    "inference_file": "inverse/A1_graph/model.pt",
+    "inference_sha256": "bf02310d43e1ed5f51d59998fabccb43d4194a5dc7700e256c41c77d864fe131",
+    "best_weights_equal_inference_export": true
+  },
+  {
+    "task": "inverse",
+    "label": "M'3",
+    "checkpoint": "inverse/A3_hetero_base/model_best.pt",
+    "sha256": "ab611245c055bcaf6319d2bb4e0e22e2d7716cb2da92a7ecb2326977e05e450b",
+    "selected_epoch": 485,
+    "seed": 0,
+    "split_fingerprint": "c393df66cc",
+    "inference_file": "inverse/A3_hetero_base/model.pt",
+    "inference_sha256": "977e79efadd50840c3088143e57905493e5fd134dddf9957fccc0661e08750d5",
+    "best_weights_equal_inference_export": true
+  },
+  {
+    "task": "inverse",
+    "label": "M'4",
+    "checkpoint": "inverse/A4_hetero_base_bay/model_best.pt",
+    "sha256": "5781ade7a1b772c8ade4da44f11b131d8e92d51fd179dc914123ce8ad3cf176c",
+    "selected_epoch": 474,
+    "seed": 0,
+    "split_fingerprint": "c393df66cc",
+    "inference_file": "inverse/A4_hetero_base_bay/model.pt",
+    "inference_sha256": "bc8cf3c2e72e1f9857f5dfe09affb3744a587134f8fc23f67494a43456b125b2",
+    "best_weights_equal_inference_export": true
+  },
+  {
+    "task": "inverse",
+    "label": "M'5",
+    "checkpoint": "inverse/A5_hetero_full/model_best.pt",
+    "sha256": "2a2ac1e358edc63391c946ac566837cad6966c58bd24ad985d5cb2ea5532c32f",
+    "selected_epoch": 460,
+    "seed": 0,
+    "split_fingerprint": "c393df66cc",
+    "inference_file": "inverse/A5_hetero_full/model.pt",
+    "inference_sha256": "47fbb124cf0a7e6ce8bee9d0069e11408c40c3d981670ee577f033798db2348d",
+    "best_weights_equal_inference_export": true
+  },
+  {
+    "task": "inverse",
+    "label": "M'7",
+    "checkpoint": "inverse/A7_hetero_full_phys/model_best.pt",
+    "sha256": "41ff37de9b34ad622ad52dbea0b32f60937b48c8f0e959c1b59c88d446c416f8",
+    "selected_epoch": 498,
+    "seed": 0,
+    "split_fingerprint": "c393df66cc",
+    "inference_file": "inverse/A7_hetero_full_phys/model.pt",
+    "inference_sha256": "2fef41001da9ae9ac836b8ea8a809fea1bcf0a5604966cc32d42e00da61e52cf",
+    "best_weights_equal_inference_export": true
+  }
+]

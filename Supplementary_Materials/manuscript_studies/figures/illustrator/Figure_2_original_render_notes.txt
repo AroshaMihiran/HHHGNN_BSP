@@ -1,0 +1,26 @@
+FEM DEFORMED SHAPE FOR FIGURE 1
+
+New asset: fem_deformed_figure1.png / fem_deformed_figure1.blend
+Camera, orthographic scale and 2200 x 1500 resolution match fem.blend,
+the source of the Figure 2 "FEM responses and labels" panel.
+The PNG has a transparent background and preserves the uncropped framing.
+
+This is a separate FEM solution, not an artistic deformation. It includes
+self-weight, the existing working loads, and four downward 0.5 kN impacts
+at J365, J406, J487 and J599. No archived test result has been overwritten.
+All three translations are magnified uniformly by 28. Node markers and
+applied-load arrows follow the displaced nodes. Segment lines connect FEM
+nodes; colors retain the member-type palette of the undeformed FEM diagram.
+Link segments connect the separately displaced endpoint nodes.
+
+Suggested caption:
+FEM deformed shape under self-weight, working loads, and four 0.5 kN
+impact loads (displacements magnified 28 times).
+
+The original Figure 2 response/prediction comparison uses its archived
+two-impact case. Do not treat this new four-impact image as sharing that
+comparison's numerical response or error values.
+
+The separate input tables, solved joint/member responses, solver snapshot
+and numerical checks are saved in figures/data/figure1_fourimpact_deformed.
+The paper and Figure 2 composition were not modified for this asset request.

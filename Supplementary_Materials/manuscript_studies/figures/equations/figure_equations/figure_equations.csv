@@ -1,0 +1,13 @@
+figure,expression,reproduction_source,editable_TeX,vector_PDF,outlined_SVG
+F04,figure:beam-matrix,reproduce/fem_idealization.py,Figure_4_beam-matrix.tex,Figure_4_beam-matrix.pdf,Figure_4_beam-matrix.svg
+F04,figure:beam-coefficients-abc,reproduce/fem_idealization.py,Figure_4_beam-coefficients-abc.tex,Figure_4_beam-coefficients-abc.pdf,Figure_4_beam-coefficients-abc.svg
+F04,figure:beam-coefficients-de,reproduce/fem_idealization.py,Figure_4_beam-coefficients-de.tex,Figure_4_beam-coefficients-de.pdf,Figure_4_beam-coefficients-de.svg
+F04,figure:beam-shear-parameter,reproduce/fem_idealization.py,Figure_4_beam-shear-parameter.tex,Figure_4_beam-shear-parameter.pdf,Figure_4_beam-shear-parameter.svg
+F04,figure:lashing-matrix,reproduce/fem_idealization.py,Figure_4_lashing-matrix.tex,Figure_4_lashing-matrix.pdf,Figure_4_lashing-matrix.svg
+F04,figure:spring-diagonal,reproduce/fem_idealization.py,Figure_4_spring-diagonal.tex,Figure_4_spring-diagonal.pdf,Figure_4_spring-diagonal.svg
+F06,figure:section-moments,reproduce/training_objectives.py,Figure_6_section-moments.tex,Figure_6_section-moments.pdf,Figure_6_section-moments.svg
+F06,figure:loaded-joint-force,reproduce/training_objectives.py,Figure_6_loaded-joint-force.tex,Figure_6_loaded-joint-force.pdf,Figure_6_loaded-joint-force.svg
+F06,figure:putlog-net-vertical-force,reproduce/training_objectives.py,Figure_6_putlog-net-vertical-force.tex,Figure_6_putlog-net-vertical-force.pdf,Figure_6_putlog-net-vertical-force.svg
+F06,figure:joint-end-actions,reproduce/training_objectives.py,Figure_6_joint-end-actions.tex,Figure_6_joint-end-actions.pdf,Figure_6_joint-end-actions.svg
+F06,figure:forward-equilibrium,reproduce/training_objectives.py,Figure_6_forward-equilibrium.tex,Figure_6_forward-equilibrium.pdf,Figure_6_forward-equilibrium.svg
+F06,figure:inverse-equilibrium,reproduce/training_objectives.py,Figure_6_inverse-equilibrium.tex,Figure_6_inverse-equilibrium.pdf,Figure_6_inverse-equilibrium.svg

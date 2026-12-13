@@ -1,0 +1,6 @@
+model,backbone,relation_families,parameters,initial_learning_rate,best_epoch,epochs,selected_va_SUP,training_wall_hours,data_fp,norm_fp,schema,split_fp,seed
+M'1,graph,base|link,119047,0.01,485,500,0.2000388354063034,20.031321352500495,4cbbee3dcc,b079111a9a,9c72efb7,c393df66cc,0
+M'3,hyper,base|link,165207,0.01,485,500,0.1950185596942901,21.293712504165402,4cbbee3dcc,b079111a9a,9c72efb7,c393df66cc,0
+M'4,hyper,base|link|bay,165207,0.01,474,500,0.156545028090477,21.727558724166332,4cbbee3dcc,b079111a9a,9c72efb7,c393df66cc,0
+M'5,hyper,base|link|bay|long,165207,0.01,460,500,0.1407103836536407,23.290678608082622,4cbbee3dcc,b079111a9a,9c72efb7,c393df66cc,0
+M'7,hyper,base|link|bay|long,165207,0.01,498,500,0.1256174147129058,48.05117270011157,4cbbee3dcc,b079111a9a,9c72efb7,c393df66cc,0

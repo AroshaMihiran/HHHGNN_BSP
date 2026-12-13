@@ -1,0 +1,11 @@
+task,model,device,cpu,cpu_cores,ram_GiB,gpu,gpu_memory_MiB,driver,torch,cuda,torch_geometric,os
+forward,M1,cuda,Intel(R) Core(TM) Ultra 9 275HX,24,63.43492889404297,NVIDIA GeForce RTX 5090 Laptop GPU,24463.0,572.97,2.11.0+cu128,12.8,2.7.0,Windows-11-10.0.26200-SP0
+forward,M3,cuda,Intel(R) Core(TM) Ultra 9 275HX,24,63.43492889404297,NVIDIA GeForce RTX 5090 Laptop GPU,24463.0,572.97,2.11.0+cu128,12.8,2.7.0,Windows-11-10.0.26200-SP0
+forward,M4,cuda,Intel(R) Core(TM) Ultra 9 275HX,24,63.43492889404297,NVIDIA GeForce RTX 5090 Laptop GPU,24463.0,572.97,2.11.0+cu128,12.8,2.7.0,Windows-11-10.0.26200-SP0
+forward,M5,cuda,Intel(R) Core(TM) Ultra 9 275HX,24,63.43492889404297,NVIDIA GeForce RTX 5090 Laptop GPU,24463.0,572.97,2.11.0+cu128,12.8,2.7.0,Windows-11-10.0.26200-SP0
+forward,M7,cuda,Intel(R) Core(TM) Ultra 9 275HX,24,63.43492889404297,NVIDIA GeForce RTX 5090 Laptop GPU,24463.0,572.97,2.11.0+cu128,12.8,2.7.0,Windows-11-10.0.26200-SP0
+inverse,M'1,cuda,Intel(R) Core(TM) Ultra 9 275HX,24,63.43492889404297,NVIDIA GeForce RTX 5090 Laptop GPU,24463.0,572.97,2.11.0+cu128,12.8,2.7.0,Windows-11-10.0.26200-SP0
+inverse,M'3,cuda,Intel(R) Core(TM) Ultra 9 275HX,24,63.43492889404297,NVIDIA GeForce RTX 5090 Laptop GPU,24463.0,572.97,2.11.0+cu128,12.8,2.7.0,Windows-11-10.0.26200-SP0
+inverse,M'4,cuda,Intel(R) Core(TM) Ultra 9 275HX,24,63.43492889404297,NVIDIA GeForce RTX 5090 Laptop GPU,24463.0,572.97,2.11.0+cu128,12.8,2.7.0,Windows-11-10.0.26200-SP0
+inverse,M'5,cuda,Intel(R) Core(TM) Ultra 9 275HX,24,63.43492889404297,NVIDIA GeForce RTX 5090 Laptop GPU,24463.0,572.97,2.11.0+cu128,12.8,2.7.0,Windows-11-10.0.26200-SP0
+inverse,M'7,cuda,Intel(R) Core(TM) Ultra 9 275HX,24,63.43492889404297,NVIDIA GeForce RTX 5090 Laptop GPU,24463.0,572.97,2.11.0+cu128,12.8,2.7.0,Windows-11-10.0.26200-SP0

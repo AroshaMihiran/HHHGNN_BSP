@@ -1,0 +1,24 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=18mm]{geometry}
+\pagestyle{empty}
+\begin{document}
+\[
+\boldsymbol{K}_{\mathrm{beam}}=\begin{bmatrix}a&0&0&-a&0&0\\0&b&c&0&-b&c\\0&c&d&0&-c&e\\-a&0&0&a&0&0\\0&-b&-c&0&b&-c\\0&c&e&0&-c&d\end{bmatrix}
+\]
+\[
+a=EA/L,\quad b=12s,\quad c=6Ls
+\]
+\[
+d=(4+\phi)L^2s,\quad e=(2-\phi)L^2s
+\]
+\[
+s=EI/[(1+\phi)L^3],\quad\phi=12EI/(\kappa GA L^2)
+\]
+\[
+\boldsymbol{K}_{\mathrm{link}}=\begin{bmatrix}\boldsymbol{D}&-\boldsymbol{D}\\-\boldsymbol{D}&\boldsymbol{D}\end{bmatrix}
+\]
+\[
+\boldsymbol{D}=\operatorname{diag}(K_{Ux},K_{Uy},K_{Uz},K_{Rx},K_{Ry},K_{Rz})
+\]
+\end{document}

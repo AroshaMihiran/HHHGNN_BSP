@@ -1,0 +1,17 @@
+manuscript_number,LaTeX_labels,manuscript_source,editable_TeX,vector_PDF,outlined_SVG
+1–2,"eq:relation-update, eq:return-message",methods.tex,1-2_relation-update.tex,1-2_relation-update.pdf,1-2_relation-update.svg
+3,eq:joint-family-update,methods.tex,3_joint-family-update.tex,3_joint-family-update.pdf,3_joint-family-update.svg
+4,eq:range-nrmse,evaluation_measures.tex,4_range-nrmse.tex,4_range-nrmse.pdf,4_range-nrmse.svg
+5,eq:ledger-rigidity-error,evaluation_measures.tex,5_ledger-rigidity-error.tex,5_ledger-rigidity-error.pdf,5_ledger-rigidity-error.svg
+6,eq:spatial-motion,evaluation_measures.tex,6_spatial-motion.tex,6_spatial-motion.pdf,6_spatial-motion.svg
+7,eq:balance,evaluation_measures.tex,7_balance.tex,7_balance.pdf,7_balance.svg
+A.1,ax:section,annexes/technical.tex,A_1_section.tex,A_1_section.pdf,A_1_section.svg
+A.2,ax:beam,annexes/technical.tex,A_2_beam.tex,A_2_beam.pdf,A_2_beam.svg
+A.3,ax:descriptors,annexes/technical.tex,A_3_descriptors.tex,A_3_descriptors.pdf,A_3_descriptors.svg
+A.4,ax:init,annexes/technical.tex,A_4_init.tex,A_4_init.pdf,A_4_init.svg
+A.5,ax:attention,annexes/technical.tex,A_5_attention.tex,A_5_attention.pdf,A_5_attention.svg
+A.6,ax:heads,annexes/technical.tex,A_6_heads.tex,A_6_heads.pdf,A_6_heads.svg
+A.7,ax:end-forces,annexes/technical.tex,A_7_end-forces.tex,A_7_end-forces.pdf,A_7_end-forces.svg
+A.8,ax:terms,annexes/technical.tex,A_8_terms.tex,A_8_terms.pdf,A_8_terms.svg
+A.9,ax:solve,annexes/technical.tex,A_9_solve.tex,A_9_solve.pdf,A_9_solve.svg
+C.1–C.2,"eq:physical-errors, eq:r2-wpe",physics_test_table.tex,C_1-C_2_physical-errors.tex,C_1-C_2_physical-errors.pdf,C_1-C_2_physical-errors.svg

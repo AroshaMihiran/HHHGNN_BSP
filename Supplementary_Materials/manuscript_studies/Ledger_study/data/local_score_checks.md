@@ -1,0 +1,11 @@
+# Independent audit of the ledger results
+
+Each span was reconstructed from the FEM member identifiers and endpoints. Independent checks on all 1,000 combinations of mesh, region, task and model covered displacement at every joint, the eligible joint and group equilibrium equations and their counts. The 500 inverse rigidity records and 50 pairs of stiffness and force predictions were also checked against the arrays. The largest numerical difference was 4.55 × 10⁻¹³. Full counts and tolerances are given in [the audit](local_score_checks.json).
+
+Displacement NRMSE and NMAE use all joints in each region on the current mesh. The whole-ledger sample grows from 41 to 122 joints. All ten levels use the same original whole-ledger FEM displacement range of 23.348730 mm. The FEM displacement at locations shared by the coarsest and finest meshes differed by at most 0.01054 mm.
+
+The equilibrium score includes all eligible balances on the current mesh. At the finest level the forward ledger score uses 122 moment equations and 81 vertical-force equations. The inverse score includes 122 equations per component, combining individual and connected-joint balances. The physics variant has the lowest inverse equilibrium error at levels 0 through 5 and HHH at levels 6 through 9.
+
+HHH gives the smallest displacement error on the finest mesh (0.514% NRMSE). HH achieves the closest whole-ledger rigidity prediction at that level (17.28% relative RMS error, compared with 30.30% for HHH). In [eight substitution solves](crossing_substitutions_k09.csv), replacing HH's lashing stiffness at L29 with HHH's reduces reconstructed whole-ledger displacement NRMSE from 4.25% to 2.79%. Replacing the net force at J497 gives 1.72%, and replacing both gives 0.90%. Each substitution retains every other HH prediction. The two unmodified reconstructions reproduce the archived displacement fields, and the six substitutions and two checks all have relative solution residuals below 1.4 × 10⁻⁷.
+
+Layout 0789 was held out in both tasks. The refinement study prescribes a 1 kN point load and self-weight on this geometry. The original combination of live loads is retained in the ordinary test evaluation.

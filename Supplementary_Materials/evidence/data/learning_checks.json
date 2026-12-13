@@ -1,0 +1,40 @@
+{
+  "raw_csv_histories_checked": 10,
+  "training_curve_rows": 6778,
+  "forward_validation_cases": 1444,
+  "forward_checkpoint_case_evaluations": 7220,
+  "forward_checkpoint_SHA256": [
+    {
+      "model": "A1",
+      "epoch": 205,
+      "sha256": "1b015b6a1f1d1fc2aae8c5f08de0d248f7a1efd8d5660e7c53356ee7038c6f59"
+    },
+    {
+      "model": "A3",
+      "epoch": 613,
+      "sha256": "f0a0fa2394c0ca5c7d80adce6c73f74301627a035a61486ff2e453fb40022370"
+    },
+    {
+      "model": "A4",
+      "epoch": 999,
+      "sha256": "ed56c5b11fdff1f509a5c8ff3654f83040bab36ec8bb80276b55997d4974c4f6"
+    },
+    {
+      "model": "A5",
+      "epoch": 1000,
+      "sha256": "03fa79ae5a7b6829159ed5cb64abec19d62fc55f4f43685f28e6ebf2baeec199"
+    },
+    {
+      "model": "A7",
+      "epoch": 1000,
+      "sha256": "25d5db1eb43519f53bdf06113f54e7c305e27f710e3ec9987a8fed51563a86a3"
+    }
+  ],
+  "matched_HHHPhy": {
+    "original_logged_validation_EQ": 0.0001956669463349,
+    "replay_validation_EQ": 0.00019566947247212808,
+    "absolute_difference": 2.52613722808207e-09
+  },
+  "separate_ground_putlog_train_validation_values": 4000,
+  "validation_inverse_EQ_per_model": 500
+}

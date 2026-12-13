@@ -1,0 +1,25 @@
+{
+  "geometry_files_regenerated_and_identical": 73,
+  "meshes": 10,
+  "model_evaluations": 100,
+  "inverse_fem_reconstructions": 50,
+  "regional_scores": 1000,
+  "archived_field_differences": {
+    "nrmse_pct": 0.0,
+    "nmae_pct": 0.0,
+    "eq_loss": 0.0,
+    "ei_relative_rms_pct": 0.0
+  },
+  "fresh_checkpoint_differences": {
+    "nrmse_pct": 0.0,
+    "nmae_pct": 0.0,
+    "eq_loss": 1.1421930740107555e-07,
+    "ei_relative_rms_pct": 0.0
+  },
+  "archived_and_fresh_crossing_substitution_solves_each": 8,
+  "max_crossing_difference_NRMSE_percentage_points": 0.0,
+  "max_relative_FEM_residual": 1.4723798393625924e-07,
+  "max_vertical_load_closure_kN": 1.3099126316973297e-07,
+  "checked_profile_atlas_numeric_entries": 4240,
+  "verified_vector_plot_points": 9735
+}

@@ -1,0 +1,274 @@
+{
+  "layout": "layout_0789_lc5",
+  "combo": "COMBO_SW_IL_WL",
+  "point_loads": [
+    {
+      "kind": "Working",
+      "joint": "J497",
+      "kN": 1.0
+    }
+  ],
+  "pressure_resultant_kN": 0.0,
+  "self_weight_kN": 3.7236130000000003,
+  "self_weight_recomputed_kN": 3.723628250066889,
+  "max_nodal_weight_rounding_kN": 4.997814543575459e-07,
+  "loads_total_kN": 4.723613,
+  "joint_details": {
+    "J77": {
+      "arms": {
+        "Below": "M186",
+        "Above": "M187"
+      },
+      "translation_m": [
+        3.70817400407444e-05,
+        -4.177188763037361e-06,
+        -0.0007018875200310946
+      ],
+      "rotation_rad": [
+        4.97367484181936e-06,
+        3.9537061622244685e-05,
+        3.278068433204101e-07
+      ],
+      "residual": [
+        -5.22823104254222e-13,
+        -2.4585218843381496e-12,
+        1.5829351718288365e-15,
+        4.893880931061559e-13,
+        -2.0599841277224584e-18,
+        6.617444900424222e-24
+      ],
+      "applied": [
+        0.0,
+        0.0,
+        -0.003829,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reaction": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "nodal_self_weight_kN": 0.003829,
+      "nodal_working_load_kN": 0.0
+    },
+    "J497": {
+      "arms": {
+        "Left": "M808",
+        "Right": "M809"
+      },
+      "translation_m": [
+        3.618584214214585e-05,
+        -4.17718876371022e-06,
+        -0.02125798225952506
+      ],
+      "rotation_rad": [
+        0.0035130281430996446,
+        0.001997999669895918,
+        2.362914916407332e-06
+      ],
+      "residual": [
+        -3.881697887382282e-17,
+        1.9075652126274547e-12,
+        4.922511620542025e-08,
+        -1.0788035829240039e-11,
+        3.203076265865818e-16,
+        1.4411013579074342e-12
+      ],
+      "applied": [
+        0.0,
+        0.0,
+        -1.001161,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reaction": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "nodal_self_weight_kN": 0.001161,
+      "nodal_working_load_kN": 1.0
+    }
+  },
+  "transom_link": "L371",
+  "transom_joint": "J1069",
+  "dof_replay_max_abs": [
+    8.049191599568883e-12,
+    2.4890191314540667e-11,
+    2.132860715841657e-10,
+    1.1836726789699048e-08,
+    1.6845434985617545e-09,
+    3.9392431150527246e-11
+  ],
+  "archive_local_end_max_abs": 1.1102230246251565e-16,
+  "property_ranges": {
+    "Elastic_Modulus_MPa": [
+      3618.026480160189,
+      15033.7140450339
+    ],
+    "Diameter_mm": [
+      38.02357605157119,
+      93.8278219029738
+    ],
+    "Thickness_mm": [
+      2.9588420805528366,
+      9.955718510790566
+    ]
+  },
+  "max_displacement_m": 0.05997802957581795,
+  "maximum_downward_m": 0.04852011456552494,
+  "downward_joint": "J1361",
+  "selected_link": "L29",
+  "selected_spring": {
+    "KUx_kN_per_m": 75.146,
+    "KUy_kN_per_m": -1.0,
+    "KUz_kN_per_m": 44.8,
+    "KRx_kNm_per_rad": 0.00129,
+    "KRy_kNm_per_rad": 0.1,
+    "KRz_kNm_per_rad": 0.01659
+  },
+  "spring_ranges": {
+    "bracing-bracing": {
+      "count": 1,
+      "KUx_kN_per_m": {
+        "min": 150.761926,
+        "max": 150.761926,
+        "tied": 0
+      },
+      "KUy_kN_per_m": {
+        "min": null,
+        "max": null,
+        "tied": 1
+      },
+      "KUz_kN_per_m": {
+        "min": 59.0993,
+        "max": 59.0993,
+        "tied": 0
+      },
+      "KRx_kNm_per_rad": {
+        "min": 0.001095,
+        "max": 0.001095,
+        "tied": 0
+      },
+      "KRy_kNm_per_rad": {
+        "min": 0.002356,
+        "max": 0.002356,
+        "tied": 0
+      },
+      "KRz_kNm_per_rad": {
+        "min": 0.009966,
+        "max": 0.009966,
+        "tied": 0
+      }
+    },
+    "bracing-corner": {
+      "count": 2,
+      "KUx_kN_per_m": {
+        "min": 77.362972,
+        "max": 158.630826,
+        "tied": 0
+      },
+      "KUy_kN_per_m": {
+        "min": null,
+        "max": null,
+        "tied": 2
+      },
+      "KUz_kN_per_m": {
+        "min": 54.393867,
+        "max": 57.050418,
+        "tied": 0
+      },
+      "KRx_kNm_per_rad": {
+        "min": 0.005251,
+        "max": 0.007044,
+        "tied": 0
+      },
+      "KRy_kNm_per_rad": {
+        "min": 0.001616,
+        "max": 0.002535,
+        "tied": 0
+      },
+      "KRz_kNm_per_rad": {
+        "min": 0.003393,
+        "max": 0.003535,
+        "tied": 0
+      }
+    },
+    "stand-ledger": {
+      "count": 120,
+      "KUx_kN_per_m": {
+        "min": 51.071,
+        "max": 296.437,
+        "tied": 0
+      },
+      "KUy_kN_per_m": {
+        "min": null,
+        "max": null,
+        "tied": 120
+      },
+      "KUz_kN_per_m": {
+        "min": 39.274,
+        "max": 65.0,
+        "tied": 0
+      },
+      "KRx_kNm_per_rad": {
+        "min": 0.001058,
+        "max": 0.049387,
+        "tied": 0
+      },
+      "KRy_kNm_per_rad": {
+        "min": 0.0829,
+        "max": 0.1519,
+        "tied": 0
+      },
+      "KRz_kNm_per_rad": {
+        "min": 0.001063,
+        "max": 0.048959,
+        "tied": 0
+      }
+    },
+    "transom-ledger": {
+      "count": 376,
+      "KUx_kN_per_m": {
+        "min": 50.077007,
+        "max": 299.481863,
+        "tied": 0
+      },
+      "KUy_kN_per_m": {
+        "min": 39.137492,
+        "max": 65.0,
+        "tied": 0
+      },
+      "KUz_kN_per_m": {
+        "min": null,
+        "max": null,
+        "tied": 376
+      },
+      "KRx_kNm_per_rad": {
+        "min": 0.001005,
+        "max": 0.049984,
+        "tied": 0
+      },
+      "KRy_kNm_per_rad": {
+        "min": 0.001,
+        "max": 0.049953,
+        "tied": 0
+      },
+      "KRz_kNm_per_rad": {
+        "min": 0.001011,
+        "max": 0.049962,
+        "tied": 0
+      }
+    }
+  },
+  "reaction_Fz_total_kN": 4.723613018819348
+}

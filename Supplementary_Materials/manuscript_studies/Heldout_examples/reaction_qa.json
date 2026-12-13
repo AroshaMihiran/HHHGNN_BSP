@@ -1,0 +1,104 @@
+{
+  "joint_reactions": 125,
+  "panels": 8,
+  "plotted_values": 375,
+  "FEM_combo": "COMBO_SW_IL_WL",
+  "checks": [
+    {
+      "case": "layout_0496_lc3",
+      "support": "base",
+      "component": "Rz",
+      "n": 22,
+      "FEM_vertical_closure_kN": 1.8086242370429773e-07,
+      "axis_units": "kN",
+      "RMSE_kN": {
+        "GNN": 0.3227356480811952,
+        "HHH_Phy": 0.12579151485787968
+      }
+    },
+    {
+      "case": "layout_0496_lc3",
+      "support": "putlog",
+      "component": "Rx",
+      "n": 18,
+      "FEM_vertical_closure_kN": 1.8086242370429773e-07,
+      "axis_units": "N",
+      "RMSE_kN": {
+        "GNN": 0.00018962482453183262,
+        "HHH_Phy": 0.0001787907501214522
+      }
+    },
+    {
+      "case": "layout_0902_lc6",
+      "support": "base",
+      "component": "Rz",
+      "n": 18,
+      "FEM_vertical_closure_kN": 7.135990998108355e-08,
+      "axis_units": "kN",
+      "RMSE_kN": {
+        "GNN": 0.2120438567973411,
+        "HHH_Phy": 0.07676942035277731
+      }
+    },
+    {
+      "case": "layout_0902_lc6",
+      "support": "putlog",
+      "component": "Rx",
+      "n": 5,
+      "FEM_vertical_closure_kN": 7.135990998108355e-08,
+      "axis_units": "N",
+      "RMSE_kN": {
+        "GNN": 6.511350924941823e-05,
+        "HHH_Phy": 0.0001103851973197905
+      }
+    },
+    {
+      "case": "layout_0306_lc7",
+      "support": "base",
+      "component": "Rz",
+      "n": 20,
+      "FEM_vertical_closure_kN": 9.467171935284568e-08,
+      "axis_units": "kN",
+      "RMSE_kN": {
+        "GNN": 0.7523669094483161,
+        "HHH_Phy": 0.24566047651309766
+      }
+    },
+    {
+      "case": "layout_0306_lc7",
+      "support": "putlog",
+      "component": "Rx",
+      "n": 12,
+      "FEM_vertical_closure_kN": 9.467171935284568e-08,
+      "axis_units": "N",
+      "RMSE_kN": {
+        "GNN": 0.00046752431875589915,
+        "HHH_Phy": 0.0003675546715395553
+      }
+    },
+    {
+      "case": "layout_0918_lc5",
+      "support": "base",
+      "component": "Rz",
+      "n": 20,
+      "FEM_vertical_closure_kN": 2.7040481143103534e-07,
+      "axis_units": "kN",
+      "RMSE_kN": {
+        "GNN": 0.3875534367533153,
+        "HHH_Phy": 0.16886281781068876
+      }
+    },
+    {
+      "case": "layout_0918_lc5",
+      "support": "putlog",
+      "component": "Rx",
+      "n": 10,
+      "FEM_vertical_closure_kN": 2.7040481143103534e-07,
+      "axis_units": "N",
+      "RMSE_kN": {
+        "GNN": 0.000378538195217909,
+        "HHH_Phy": 0.00021762914655351607
+      }
+    }
+  ]
+}

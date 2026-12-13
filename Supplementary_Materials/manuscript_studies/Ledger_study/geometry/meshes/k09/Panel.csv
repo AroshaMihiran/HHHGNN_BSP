@@ -1,0 +1,3 @@
+Panel_ID,Joint_1_ID,Joint_2_ID,Joint_3_ID,Joint_4_ID,Width_m,Loading_kN_per_m2
+P1,J1069,J1071,J1072,J1070,0.9,0.0
+P2,J1071,J1073,J1074,J1072,0.9,0.0

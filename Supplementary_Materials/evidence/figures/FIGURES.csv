@@ -1,0 +1,7 @@
+figure,page,vector_pdf,editable_Illustrator_master,description
+S1,4,Figure_S1_parity_forward.pdf,Figure_S1_parity_forward.ai,Forward prediction at the FEM joints
+S2,5,Figure_S2_parity_rigidity.pdf,Figure_S2_parity_rigidity.ai,Inverse prediction of axial and flexural rigidity
+S3,6,Figure_S3_parity_lashing.pdf,Figure_S3_parity_lashing.ai,"Inverse prediction of spring stiffness for horizontal translation, vertical translation and rotation"
+S4,7,Figure_S4_parity_force.pdf,Figure_S4_parity_force.ai,Inverse prediction of net nodal forces
+S5,8,Figure_S5_learning_histories.pdf,Figure_S5_learning_histories.ai,"Supervised training and validation errors on the normalized target scales, from the original training histories of the ten models"
+S6,9,Figure_S6_equilibrium_and_support_histories.pdf,Figure_S6_equilibrium_and_support_histories.ai,Equilibrium and displacement constraints during model fitting
