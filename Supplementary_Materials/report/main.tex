@@ -11,24 +11,28 @@
 \definecolor{modelHHH}{rgb}{0.890196,0.866667,0.929412}
 \newcommand{\bestresult}[2]{\begingroup\setlength{\fboxsep}{.65pt}\kern-\fboxsep\colorbox{#1}{\textcolor{black}{\bfseries #2}}\kern-\fboxsep\endgroup}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Supplementary Materials and Reviewer Guide for the Bamboo Scaffold Study},pdfauthor={Arosha Abeyrathna, Xiyu Wei and Kam-Ming Mark Tam}}
+\hypersetup{pdftitle={Readme for the Bamboo Scaffold Supplementary Materials},pdfauthor={Arosha Abeyrathna, Xiyu Wei and Kam-Ming Mark Tam}}
 \setlength{\emergencystretch}{2em}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{.45em}
 \setcounter{tocdepth}{1}
 \renewcommand{\thefigure}{S\arabic{figure}}
 \renewcommand{\thetable}{S\arabic{table}}
-\renewcommand{\contentsname}{Guide to the material}
+\renewcommand{\contentsname}{Contents}
 \begin{document}
-{\LARGE\bfseries Supplementary materials and reviewer guide\par}
+{\LARGE\bfseries Readme for the supplementary materials\par}
 {\large Hierarchical Heterogeneous Hypergraph Learning for Forward Response Prediction and Inverse Identification of Bamboo Scaffolds\par}
 Arosha Abeyrathna, Xiyu Wei and Kam-Ming Mark Tam
 
 \tableofcontents
-\section{Reproducing a scaffold prediction}
-The four test cases in manuscript Fig.~16 illustrate forward prediction and inverse reconstruction. The package includes the input tables, archived FEM responses and ten selected checkpoints. The forward model predicts joint movements from the scaffold tables. The inverse model estimates properties and forces from observed movements. A separate FEM solve gives the shape implied by those estimates. For detailed errors, loads and support reactions, see \path{manuscript_studies/Heldout_examples/Full_scaffold_comparisons.pdf}. Section~2 of this guide covers the separate 1~kN example marked by diamonds in manuscript Fig.~9.
 
-Extract the supplementary archive and open a terminal in \path{Supplementary_Materials}. The tested environment used Python 3.13.13 on Windows. Installation and activation commands for Windows, macOS and Linux are given in \path{RUN_MODELS.md}. In a Python 3.13 virtual environment, install the dependencies and run the first example. Enter each command on one line.
+\medskip
+\noindent In the \href{https://github.com/AroshaMihiran/HHHGNN_BSP}{\textcolor[RGB]{20,69,110}{GitHub repository}}, open \path{Supplementary_Materials}. The \path{code} and \path{models} folders contain the solver, prediction code and trained models. The four test cases are in \path{examples} and the ledger study is in \path{manuscript_studies}. The \path{evidence} folder contains test results, training histories and timings.
+
+\section{Reproducing a scaffold prediction}
+The four test cases in manuscript Fig.~16 illustrate forward prediction and inverse reconstruction. The package includes the input tables, archived FEM responses and ten selected checkpoints. The forward model predicts joint movements from the scaffold tables. The inverse model estimates properties and forces from observed movements. A separate FEM solve gives the shape implied by those estimates. The file \path{Full_scaffold_comparisons.pdf} in \path{manuscript_studies/Heldout_examples} shows the errors, loads and support reactions. Section~2 of this guide covers the separate 1~kN example marked by diamonds in manuscript Fig.~9.
+
+Open a terminal in \path{Supplementary_Materials} after downloading and extracting the files. The tested environment used Python 3.13.13 on Windows. Installation and activation commands for Windows, macOS and Linux are given in \path{RUN_MODELS.md}. In a Python 3.13 virtual environment, install the dependencies and run the first example. Enter each command on one line.
 {\fontsize{9.6}{12}\selectfont
 \begin{verbatim}
 python -m pip install -r requirements.txt
@@ -36,7 +40,7 @@ python run_models.py --layout examples/layout_0496_lc3 --models all --output res
 python verify_outputs.py --case layout_0496_lc3 --results results/0496
 \end{verbatim}
 }
-The default CPU run writes tables and three figures to the output folder. Copies of the figures are in \path{examples/preview_0496}. For the other rows of Fig.~16, replace \path{layout_0496_lc3} with \path{layout_0902_lc6}, \path{layout_0306_lc7} or \path{layout_0918_lc5}. Use a separate output folder for each case.
+The default CPU run saves tables and three figures. The folder \path{examples/preview_0496} contains a copy of these results. For the other rows of Fig.~16, replace \path{layout_0496_lc3} with \path{layout_0902_lc6}, \path{layout_0306_lc7} or \path{layout_0918_lc5}. Use a separate output folder for each case.
 
 GNN uses a local graph. H distinguishes beams from lashings, HH adds span groups and HHH includes whole members as well. HHH+Phy uses the full hierarchy with an equilibrium penalty during training. The first layer in each hierarchical model uses beams and lashings. In layers two and three, all active relation families read the same joint states in parallel. Each joint combines their messages in one update (manuscript Section~2.2 and Fig.~5).
 \clearpage

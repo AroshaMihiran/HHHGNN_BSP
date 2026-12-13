@@ -2,13 +2,13 @@
 
 Supplementary materials for *Hierarchical Heterogeneous Hypergraph Learning for Forward Response Prediction and Inverse Identification of Bamboo Scaffolds*.
 
-**[Open the reviewer guide (PDF)](Supplementary_Materials/Reviewer_Guide.pdf)** · [Browse all materials](Supplementary_Materials/) · [Run the models](Supplementary_Materials/RUN_MODELS.md)
+**[Open Readme.pdf](Supplementary_Materials/Readme.pdf)** · [Browse all materials](Supplementary_Materials/) · [Run the models](Supplementary_Materials/RUN_MODELS.md)
 
 The forward models predict joint displacements and rotations from the scaffold geometry, properties and loads. The inverse models estimate member rigidities, lashing stiffnesses and nodal forces from simulated joint movements. A finite-element analysis then gives the deformed shape implied by those estimates.
 
 ## Find the evidence
 
-The section numbers below refer to the reviewer guide. The PDFs and tables can be read without installing software.
+The section numbers below refer to [Readme.pdf](Supplementary_Materials/Readme.pdf), which describes the folders and explains how to run the examples. The PDFs and tables can be read without installing software.
 
 | Guide | Question | Files |
 | --- | --- | --- |

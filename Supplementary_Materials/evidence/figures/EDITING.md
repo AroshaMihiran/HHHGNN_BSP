@@ -1,4 +1,4 @@
-# Editing the reviewer guide figures
+# Editing the figures in Readme.pdf
 
 Use FIGURES.csv to find the .ai file for a figure number. Each .ai sits beside the PDF included by report/evidence.tex. 
 
