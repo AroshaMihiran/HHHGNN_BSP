@@ -6,6 +6,20 @@ Figures 12 and 13 show the FEM deflection and the errors of the five models in e
 
 **Ledger_Refinement_Profiles.pdf** gives scores by model and span. Pages 1 and 12 compare the ten forward profiles and ten inverse reconstructions, respectively. Pages 2–11 and 13–22 give the corresponding details for each mesh.
 
+## Checking the results in Sections 3.2 to 3.5
+
+The following checks use the archived fields and existing model outputs. They run with the Python standard library from the manuscript_studies directory. Choose another output path to keep a separate copy of a table.
+
+    python reproduce/check_test_comparisons.py data data/test_comparisons.csv
+    python reproduce/check_scaffold_cases.py . data/scaffold_comparisons.csv
+    python reproduce/check_ledger_study.py Ledger_study/data data/ledger_comparisons.csv
+
+The [test comparisons](data/test_comparisons.csv) give both pooled scores and paired case counts. For Tables 3 and 4 we pool observations within each partition. Figure 9 gives each test case equal weight. For a joint subset we use the same test range as for the full component. For example, a recovered vertical load and a ground reaction both use the test range of vertical net force. EQ measures agreement with the equilibrium equations and is dimensionless.
+
+The [scaffold comparisons](data/scaffold_comparisons.csv) cover the 34 brace joints of the 1 kN example and the four layouts in Figure 16. For the brace score we square the three component NRMSEs, average them with equal weight and take the square root. This differs from the colour scale for local movement error in Eq. (6). The load comparison uses each model's estimate at the joint with the greatest applied force in the reference case. Positive entries in this file give downward magnitudes.
+
+The [ledger comparisons](data/ledger_comparisons.csv) contain one row per model, mesh and task. The column at_J497 gives the absolute error in the ledger deflection at J497 in millimetres. The column max_step is the largest absolute change in signed error between consecutive ledger joints, also in millimetres. The rigidity denominator is the RMS of the assigned rigidity over the same length of ledger. Local percentage errors in L29 stiffness and J1069 force use the magnitudes of their own reference values. The rank columns order each error from smallest to largest.
+
 ## Reading the scaffold drawings
 
 Figure 7 locates the load and supports on the complete three-dimensional mesh, traces movement along the front ledger and maps each beam element's modulus, outer diameter and wall thickness. Figures 10 and 11 use the same three-dimensional orientation, with a marked brace joint and a marked ledger joint, respectively. Their tables give sag in millimetres at the marked joint and errors over the whole scaffold. Figure 16 and the supplementary full-scaffold views magnify translations by a factor of 20. Figure 16 gives component errors beneath the model shapes and shows vertical ground and horizontal putlog reactions below each pair of layouts. The coloured fill spans the projected gap between the FEM and model centrelines. Figure 7 uses the three FEM translations. The model comparisons use the two in-plane translations. The scalar profiles, force estimates and error calculations use the unamplified fields.
@@ -45,7 +59,7 @@ The assigned vertical stiffness of L29 is 44.8 kN/m. The reference net force at 
 | fields_k00.npz through fields_k09.npz | Whole-scaffold FEM results, network outputs, inverse solutions and balance residuals. Field names and units are documented in model_fields.md. |
 | local_score_checks.json, native_graph_checks.csv | Independently reconstructed regional scores and comparisons against the original graph preprocessing. |
 
-The [mesh tables](Ledger_study/geometry/), [numerical records](data/), [MATLAB and Illustrator artwork](figures/) and [figure provenance](FIGURE_PROVENANCE.txt) accompany the study. The [ledger archive](Ledger_Refinement_Data.zip) contains the mesh study and its four manuscript plots. The [supplementary guide](../Readme.pdf) and its [LaTeX sources](../report/) are included separately.
+The exported mesh tables are in Ledger_study/geometry. The native-case checks, worked-joint evidence, MATLAB and Illustrator masters, figure provenance and active TeX sources are included in this edition. The Overleaf ZIP contains the sources and figures needed to compile the paper. The separate Ledger_Refinement_Data.zip contains the mesh study and all four manuscript plots. Earlier dated editions retain the historical experiments.
 
 ## Reproducing the ledger study
 

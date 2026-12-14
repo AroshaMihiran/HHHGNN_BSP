@@ -2,7 +2,7 @@
 
 Figure 16 compares the FEM solution, forward predictions and inverse reconstructions on four layouts shared by the two test sets. The first page shows layout_0496_lc3 and layout_0902_lc6. The second shows layout_0306_lc7 and layout_0918_lc5. Both pages include component errors, load estimates and support reactions. In the data files, A1 denotes GNN and A7 denotes HHH+Phy. The [selection notes](selection_notes.md) describe the ranking and eligibility criteria.
 
-The scaffold and reaction panels have separate Illustrator masters in [detailed_figures](detailed_figures/). The [numbered manuscript figures](../figures/) include the print PDFs, editable masters and Illustrator_Links. The [supplementary comparison](Full_scaffold_comparisons.pdf) pairs each set of scaffold panels with its reaction plots.
+The scaffold and reaction panels have separate Illustrator masters in [detailed_figures](detailed_figures/). The manuscript figures are in Manuscript/figures beside their print PDFs and Illustrator_Links. The [supplementary comparison](Full_scaffold_comparisons.pdf) pairs each set of scaffold panels with its reaction plots.
 
 The [ledger profiles](ledger_profiles/heldout_ledger_profiles.pdf) show one loaded ledger per case. For these profiles the displacement RMSE in millimetres covers all distinct joints on that ledger. GNN gives the closer inverse reconstruction on the selected ledgers of layouts 0902 and 0918. Figure 16 instead reports vertical displacement NRMSE across the whole scaffold, where GNN is closer only on layout 0902. The ledger errors are in [the ledger audit](data/heldout_ledger_profiles_audit.csv).
 

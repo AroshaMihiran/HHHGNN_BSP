@@ -126,7 +126,7 @@
       <rdf:Description
        stMfs:linkForm="EmbedByReference">
       <stMfs:reference
-       stRef:filePath="detail_stand-ledger.png"                                                                                     
+       stRef:filePath="C:\Users\mihir\Downloads\paper_updated_withallfiles\manuscript\Blenderfigure\renders\detail_stand-ledger.png"
        stRef:documentID="0"
        stRef:instanceID="0"/>
       </rdf:Description>
@@ -135,7 +135,7 @@
       <rdf:Description
        stMfs:linkForm="EmbedByReference">
       <stMfs:reference
-       stRef:filePath="detail_transom-ledger.png"                                                                                     
+       stRef:filePath="C:\Users\mihir\Downloads\paper_updated_withallfiles\manuscript\Blenderfigure\renders\detail_transom-ledger.png"
        stRef:documentID="0"
        stRef:instanceID="0"/>
       </rdf:Description>
@@ -144,7 +144,7 @@
       <rdf:Description
        stMfs:linkForm="EmbedByReference">
       <stMfs:reference
-       stRef:filePath="detail_bracing-bracing.png"                                                                                     
+       stRef:filePath="C:\Users\mihir\Downloads\paper_updated_withallfiles\manuscript\Blenderfigure\renders\detail_bracing-bracing.png"
        stRef:documentID="0"
        stRef:instanceID="0"/>
       </rdf:Description>
@@ -153,7 +153,7 @@
       <rdf:Description
        stMfs:linkForm="EmbedByReference">
       <stMfs:reference
-       stRef:filePath="detail_bracing-corner.png"                                                                                     
+       stRef:filePath="C:\Users\mihir\Downloads\paper_updated_withallfiles\manuscript\Blenderfigure\renders\detail_bracing-corner.png"
        stRef:documentID="0"
        stRef:instanceID="0"/>
       </rdf:Description>
@@ -162,7 +162,7 @@
       <rdf:Description
        stMfs:linkForm="EmbedByReference">
       <stMfs:reference
-       stRef:filePath="physical.png"                                                                                     
+       stRef:filePath="C:\Users\mihir\Downloads\paper_updated_withallfiles\manuscript\Blenderfigure\renders\physical.png"
        stRef:documentID="0"
        stRef:instanceID="0"/>
       </rdf:Description>
@@ -171,7 +171,7 @@
       <rdf:Description
        stMfs:linkForm="EmbedByReference">
       <stMfs:reference
-       stRef:filePath="fem_links_offsets.png"                                                                                     
+       stRef:filePath="C:\Users\mihir\Downloads\paper_updated_withallfiles\manuscript\Blenderfigure\renders\fem_links_offsets.png"
        stRef:documentID="0"
        stRef:instanceID="0"/>
       </rdf:Description>
@@ -4012,12 +4012,12 @@ endstreamendobj9 0 obj<</CS/DeviceRGB/I false/K false/S/Transparency>>endobj
 %%BoundingBox: -96 2 841 801
 %%HiResBoundingBox: -95.6288930574274 2.25799855588593 840.61328125 800.05712890625
 %%DocumentProcessColors: Cyan Magenta Yellow Black
-%%DocumentFiles:detail_stand-ledger.png                                                                                     
-%%+detail_transom-ledger.png                                                                                     
-%%+detail_bracing-bracing.png                                                                                     
-%%+detail_bracing-corner.png                                                                                     
-%%+physical.png                                                                                     
-%%+fem_links_offsets.png                                                                                     
+%%DocumentFiles:C:\Users\mihir\Downloads\paper_updated_withallfiles\manuscript\Blenderfigure\renders\detail_stand-ledger.png
+%%+C:\Users\mihir\Downloads\paper_updated_withallfiles\manuscript\Blenderfigure\renders\detail_transom-ledger.png
+%%+C:\Users\mihir\Downloads\paper_updated_withallfiles\manuscript\Blenderfigure\renders\detail_bracing-bracing.png
+%%+C:\Users\mihir\Downloads\paper_updated_withallfiles\manuscript\Blenderfigure\renders\detail_bracing-corner.png
+%%+C:\Users\mihir\Downloads\paper_updated_withallfiles\manuscript\Blenderfigure\renders\physical.png
+%%+C:\Users\mihir\Downloads\paper_updated_withallfiles\manuscript\Blenderfigure\renders\fem_links_offsets.png
 %AI5_FileFormat 14.0
 %AI12_BuildNumber: 182
 %AI3_ColorUsage: Color

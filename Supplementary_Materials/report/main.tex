@@ -43,7 +43,7 @@ python verify_outputs.py --case layout_0496_lc3 --results results/0496
 }
 The default CPU run saves tables and three figures. The folder \path{examples/preview_0496} contains a copy of these results. For the other rows of Fig.~16, replace \path{layout_0496_lc3} with \path{layout_0902_lc6}, \path{layout_0306_lc7} or \path{layout_0918_lc5}. Use a separate output folder for each case.
 
-GNN uses a local graph. H distinguishes beams from lashings, HH adds span groups and HHH includes whole members as well. HHH+Phy uses the full hierarchy with an equilibrium penalty during training. The first layer in each hierarchical model uses beams and lashings. In layers two and three, all active relation families read the same joint states in parallel. Each joint combines their messages in one update (manuscript Section~2.2 and Fig.~5).
+GNN uses a local graph. H distinguishes beams from lashings, HH adds span groups and HHH includes whole members as well. HHH+Phy uses the full hierarchy with an equilibrium penalty during training. The three scales are the local mesh, the span and the whole member. Beams and lashings form separate relation families at the local scale. In layers two and three, all active relation families read the same joint states in parallel. Each joint combines their messages in one update (manuscript Section~2.2 and Fig.~5).
 \clearpage
 \subsection*{What the runner reads}
 \path{Joint_coordinate_FEM.csv} gives the coordinates, restraints and nodal loads. \path{Member.csv} defines the beams and their properties. \path{Link.csv} identifies the lashing endpoints and spring stiffnesses. The working loads in the joint table already include the pressure distributed from each plank to its supports. The examples use the recorded gravity combination of self-weight, working load and equivalent-static impact.
@@ -57,7 +57,7 @@ File in the output folder & Quantity to inspect\\\midrule
 \path{forward_shapes.pdf} & Predicted deformed centrelines against the reference FEM shape. Drawing magnification is given on the figure.\\[2pt]
 \path{inverse_shapes.pdf} & FEM shapes reconstructed with each model's predicted properties and vertical forces.\\[2pt]
 \path{inverse_identification.pdf} & Predicted versus assigned flexural rigidity, vertical lashing stiffness and vertical net force over their eligible members, lashings and joints.\\[2pt]
-\path{accuracy.csv} & Counts, physical RMSE and percentage NRMSE. The denominator is the full test-partition reference range for that component.\\[2pt]
+\path{accuracy.csv} & Counts, physical RMSE and percentage NRMSE. Each component uses its full test range. For loads and reactions the denominator is the test range of net force in that direction.\\[2pt]
 \path{equilibrium.csv} & Dimensionless forward and inverse imbalance. The inverse residual uses predicted properties and forces at the observed movements, before reconstruction.\\\bottomrule
 \end{tabular}
 
@@ -65,7 +65,8 @@ On layout~0496, the CPU run gives GNN a vertical-displacement RMSE of 3.09~mm ac
 
 We ran all four examples after extracting the package in a separate directory. Across 160 comparisons with archived scores, the largest differences were 0.0126 percentage points in NRMSE and \(4.6\times10^{-5}\) in EQ. See \path{RUN_MODELS.md} for the tolerances.
 
-\noindent\textbf{Selection of the examples.} The test sets shared 120 cases. We excluded cases with self-weight alone and those from layout~0789, which we examine in Section~2. After evaluation, we ranked the remaining 99 cases in ascending order of HHH+Phy NRMSE for each of \(U_x,U_z,R_y,EI,K_{Uz}\) and \(S_z\). We averaged the six percentile ranks and took the first four distinct layouts in that order. The procedure is documented in \path{manuscript_studies/Heldout_examples/selection_notes.md}. Section~\ref{supp:evidence-accuracy} compares the models across the full test sets.
+\subsection*{Checking the published comparisons}
+The \path{manuscript_studies/data} folder contains three checks. \path{test_comparisons.csv} gives the pooled test errors and case comparisons in Tables~3 and~4 and Fig.~9. \path{scaffold_comparisons.csv} gives the combined error for the 34 brace joints in Fig.~10 and the force estimates at the most heavily loaded joints in Fig.~16. \path{ledger_comparisons.csv} gives the rankings for Figs.~12--15. The commands to reproduce these files are in \path{manuscript_studies/README.md}.
 \clearpage
 \section{Checking the ledger refinement and local substitutions}
 On layout~0789 a 1~kN downward working load acts at transom offset J1069 in addition to self-weight. Lashing L371 transmits the force to J497 on front ledger F5. Each refinement bisects the longest element in each of the nine spans, choosing the leftmost in a tie. The source case, ten meshes, results and scripts are in \path{manuscript_studies/Ledger_study}. See \path{manuscript_studies/Ledger_Refinement_Profiles.pdf} for the profiles and scores. From the ledger directory, run
@@ -95,7 +96,7 @@ HH & HHH & 14.38 & 9.89\\
 HHH & HHH & 15.63 & 8.17\\\bottomrule
 \end{tabular}
 \end{table}
-HH overestimates the sag at J497. Using the softer HHH lashing increases the sag further, whereas using the smaller HHH force reduces it below the FEM value. In the reciprocal test, substituting both HH estimates into the HHH reconstruction lowers ledger NRMSE from 8.24\% to 4.91\%. Each row requires a separate FEM solve. Both models use supervision alone.
+HH overestimates the sag at J497. Using the softer HHH lashing increases the sag further, whereas using the smaller HHH force reduces it below the FEM value. In the reciprocal test, substituting both HH estimates into the HHH reconstruction lowers ledger NRMSE from 8.24\% to 4.91\%. The four rows above and the four reciprocal combinations give eight FEM solutions. Both models use supervision alone.
 
 All supplied hierarchical models update the active relation families in parallel. A future study could train a level-wise model on the same data, passing the local joint updates to spans and then to whole members.
 \clearpage
