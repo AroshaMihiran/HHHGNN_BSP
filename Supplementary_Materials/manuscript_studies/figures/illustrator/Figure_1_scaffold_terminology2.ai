@@ -74,7 +74,7 @@
       <rdf:Description
        stMfs:linkForm="EmbedByReference">
       <stMfs:reference
-       stRef:filePath="C:\Users\mihir\Downloads\paper_updated_withallfiles\manuscript\Blenderfigure\renders\detail_bracing-corner.png"
+       stRef:filePath="detail_bracing-corner.png"                                                                                     
        stRef:documentID="0"
        stRef:instanceID="0"/>
       </rdf:Description>
@@ -83,7 +83,7 @@
       <rdf:Description
        stMfs:linkForm="EmbedByReference">
       <stMfs:reference
-       stRef:filePath="C:\Users\mihir\Downloads\paper_updated_withallfiles\manuscript\Blenderfigure\renders\detail_bracing-bracing.png"
+       stRef:filePath="detail_bracing-bracing.png"                                                                                     
        stRef:documentID="0"
        stRef:instanceID="0"/>
       </rdf:Description>
@@ -92,7 +92,7 @@
       <rdf:Description
        stMfs:linkForm="EmbedByReference">
       <stMfs:reference
-       stRef:filePath="C:\Users\mihir\Downloads\paper_updated_withallfiles\manuscript\Blenderfigure\renders\detail_transom-ledger.png"
+       stRef:filePath="detail_transom-ledger.png"                                                                                     
        stRef:documentID="0"
        stRef:instanceID="0"/>
       </rdf:Description>
@@ -101,7 +101,7 @@
       <rdf:Description
        stMfs:linkForm="EmbedByReference">
       <stMfs:reference
-       stRef:filePath="C:\Users\mihir\Downloads\paper_updated_withallfiles\manuscript\Blenderfigure\renders\detail_stand-ledger.png"
+       stRef:filePath="detail_stand-ledger.png"                                                                                     
        stRef:documentID="0"
        stRef:instanceID="0"/>
       </rdf:Description>
@@ -110,7 +110,7 @@
       <rdf:Description
        stMfs:linkForm="EmbedByReference">
       <stMfs:reference
-       stRef:filePath="C:\Users\mihir\Downloads\paper_updated_withallfiles\manuscript\Blenderfigure\renders\load_selfweight.png"
+       stRef:filePath="load_selfweight.png"                                                                                     
        stRef:documentID="0"
        stRef:instanceID="0"/>
       </rdf:Description>
@@ -119,7 +119,7 @@
       <rdf:Description
        stMfs:linkForm="EmbedByReference">
       <stMfs:reference
-       stRef:filePath="C:\Users\mihir\Downloads\paper_updated_withallfiles\manuscript\Blenderfigure\renders\load_area.png"
+       stRef:filePath="load_area.png"                                                                                     
        stRef:documentID="0"
        stRef:instanceID="0"/>
       </rdf:Description>
@@ -128,7 +128,7 @@
       <rdf:Description
        stMfs:linkForm="EmbedByReference">
       <stMfs:reference
-       stRef:filePath="C:\Users\mihir\Downloads\paper_updated_withallfiles\manuscript\Blenderfigure\renders\load_impact.png"
+       stRef:filePath="load_impact.png"                                                                                     
        stRef:documentID="0"
        stRef:instanceID="0"/>
       </rdf:Description>
@@ -137,7 +137,7 @@
       <rdf:Description
        stMfs:linkForm="EmbedByReference">
       <stMfs:reference
-       stRef:filePath="C:\Users\mihir\Downloads\paper_updated_withallfiles\manuscript\Blenderfigure\renders\physical.png"
+       stRef:filePath="physical.png"                                                                                     
        stRef:documentID="0"
        stRef:instanceID="0"/>
       </rdf:Description>
@@ -147,35 +147,35 @@
    <xmpMM:Ingredients>
     <rdf:Bag>
      <rdf:li
-      stRef:filePath="C:\Users\mihir\Downloads\paper_updated_withallfiles\manuscript\Blenderfigure\renders\detail_bracing-corner.png"
+      stRef:filePath="detail_bracing-corner.png"                                                                                     
       stRef:documentID="0"
       stRef:instanceID="0"/>
      <rdf:li
-      stRef:filePath="C:\Users\mihir\Downloads\paper_updated_withallfiles\manuscript\Blenderfigure\renders\detail_bracing-bracing.png"
+      stRef:filePath="detail_bracing-bracing.png"                                                                                     
       stRef:documentID="0"
       stRef:instanceID="0"/>
      <rdf:li
-      stRef:filePath="C:\Users\mihir\Downloads\paper_updated_withallfiles\manuscript\Blenderfigure\renders\detail_transom-ledger.png"
+      stRef:filePath="detail_transom-ledger.png"                                                                                     
       stRef:documentID="0"
       stRef:instanceID="0"/>
      <rdf:li
-      stRef:filePath="C:\Users\mihir\Downloads\paper_updated_withallfiles\manuscript\Blenderfigure\renders\detail_stand-ledger.png"
+      stRef:filePath="detail_stand-ledger.png"                                                                                     
       stRef:documentID="0"
       stRef:instanceID="0"/>
      <rdf:li
-      stRef:filePath="C:\Users\mihir\Downloads\paper_updated_withallfiles\manuscript\Blenderfigure\renders\load_selfweight.png"
+      stRef:filePath="load_selfweight.png"                                                                                     
       stRef:documentID="0"
       stRef:instanceID="0"/>
      <rdf:li
-      stRef:filePath="C:\Users\mihir\Downloads\paper_updated_withallfiles\manuscript\Blenderfigure\renders\load_area.png"
+      stRef:filePath="load_area.png"                                                                                     
       stRef:documentID="0"
       stRef:instanceID="0"/>
      <rdf:li
-      stRef:filePath="C:\Users\mihir\Downloads\paper_updated_withallfiles\manuscript\Blenderfigure\renders\load_impact.png"
+      stRef:filePath="load_impact.png"                                                                                     
       stRef:documentID="0"
       stRef:instanceID="0"/>
      <rdf:li
-      stRef:filePath="C:\Users\mihir\Downloads\paper_updated_withallfiles\manuscript\Blenderfigure\renders\physical.png"
+      stRef:filePath="physical.png"                                                                                     
       stRef:documentID="0"
       stRef:instanceID="0"/>
     </rdf:Bag>
@@ -3766,14 +3766,14 @@ endstreamendobj9 0 obj<</CS/DeviceRGB/I false/K false/S/Transparency>>endobj
 %%BoundingBox: 4 199 712 763
 %%HiResBoundingBox: 4.31982421875 199.5283203125 711.928739154144 762.21875
 %%DocumentProcessColors: Cyan Magenta Yellow Black
-%%DocumentFiles:C:\Users\mihir\Downloads\paper_updated_withallfiles\manuscript\Blenderfigure\renders\detail_bracing-corner.png
-%%+C:\Users\mihir\Downloads\paper_updated_withallfiles\manuscript\Blenderfigure\renders\detail_bracing-bracing.png
-%%+C:\Users\mihir\Downloads\paper_updated_withallfiles\manuscript\Blenderfigure\renders\detail_transom-ledger.png
-%%+C:\Users\mihir\Downloads\paper_updated_withallfiles\manuscript\Blenderfigure\renders\detail_stand-ledger.png
-%%+C:\Users\mihir\Downloads\paper_updated_withallfiles\manuscript\Blenderfigure\renders\load_selfweight.png
-%%+C:\Users\mihir\Downloads\paper_updated_withallfiles\manuscript\Blenderfigure\renders\load_area.png
-%%+C:\Users\mihir\Downloads\paper_updated_withallfiles\manuscript\Blenderfigure\renders\load_impact.png
-%%+C:\Users\mihir\Downloads\paper_updated_withallfiles\manuscript\Blenderfigure\renders\physical.png
+%%DocumentFiles:detail_bracing-corner.png                                                                                     
+%%+detail_bracing-bracing.png                                                                                     
+%%+detail_transom-ledger.png                                                                                     
+%%+detail_stand-ledger.png                                                                                     
+%%+load_selfweight.png                                                                                     
+%%+load_area.png                                                                                     
+%%+load_impact.png                                                                                     
+%%+physical.png                                                                                     
 %AI5_FileFormat 14.0
 %AI12_BuildNumber: 182
 %AI3_ColorUsage: Color

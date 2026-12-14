@@ -50,7 +50,7 @@
                <rdf:li rdf:parseType="Resource">
                   <stMfs:linkForm>EmbedByReference</stMfs:linkForm>
                   <stMfs:reference rdf:parseType="Resource">
-                     <stRef:filePath>D:\StructurAI - Project - Bamboo Scaffold\New___\UPD1\v25\tmp\figure_revision\linkart\tints\F4_280.png</stRef:filePath>
+                     <stRef:filePath>F4_280.png</stRef:filePath>                                                                                            
                      <stRef:documentID>0</stRef:documentID>
                      <stRef:instanceID>0</stRef:instanceID>
                   </stMfs:reference>
@@ -58,7 +58,7 @@
                <rdf:li rdf:parseType="Resource">
                   <stMfs:linkForm>EmbedByReference</stMfs:linkForm>
                   <stMfs:reference rdf:parseType="Resource">
-                     <stRef:filePath>D:\StructurAI - Project - Bamboo Scaffold\New___\UPD1\v25\tmp\figure_revision\linkart\tints\F4_273.png</stRef:filePath>
+                     <stRef:filePath>F4_273.png</stRef:filePath>                                                                                            
                      <stRef:documentID>0</stRef:documentID>
                      <stRef:instanceID>0</stRef:instanceID>
                   </stMfs:reference>
@@ -66,7 +66,7 @@
                <rdf:li rdf:parseType="Resource">
                   <stMfs:linkForm>EmbedByReference</stMfs:linkForm>
                   <stMfs:reference rdf:parseType="Resource">
-                     <stRef:filePath>D:\StructurAI - Project - Bamboo Scaffold\New___\UPD1\v25\tmp\figure_revision\linkart\tints\F4_267.png</stRef:filePath>
+                     <stRef:filePath>F4_267.png</stRef:filePath>                                                                                            
                      <stRef:documentID>0</stRef:documentID>
                      <stRef:instanceID>0</stRef:instanceID>
                   </stMfs:reference>
@@ -74,7 +74,7 @@
                <rdf:li rdf:parseType="Resource">
                   <stMfs:linkForm>EmbedByReference</stMfs:linkForm>
                   <stMfs:reference rdf:parseType="Resource">
-                     <stRef:filePath>D:\StructurAI - Project - Bamboo Scaffold\New___\UPD1\v25\tmp\figure_revision\linkart\tints\F4_259.png</stRef:filePath>
+                     <stRef:filePath>F4_259.png</stRef:filePath>                                                                                            
                      <stRef:documentID>0</stRef:documentID>
                      <stRef:instanceID>0</stRef:instanceID>
                   </stMfs:reference>
@@ -82,7 +82,7 @@
                <rdf:li rdf:parseType="Resource">
                   <stMfs:linkForm>EmbedByReference</stMfs:linkForm>
                   <stMfs:reference rdf:parseType="Resource">
-                     <stRef:filePath>D:\StructurAI - Project - Bamboo Scaffold\New___\UPD1\v25\tmp\figure_revision\linkart\tints\F4_308.png</stRef:filePath>
+                     <stRef:filePath>F4_308.png</stRef:filePath>                                                                                            
                      <stRef:documentID>0</stRef:documentID>
                      <stRef:instanceID>0</stRef:instanceID>
                   </stMfs:reference>
@@ -90,7 +90,7 @@
                <rdf:li rdf:parseType="Resource">
                   <stMfs:linkForm>EmbedByReference</stMfs:linkForm>
                   <stMfs:reference rdf:parseType="Resource">
-                     <stRef:filePath>D:\StructurAI - Project - Bamboo Scaffold\New___\UPD1\v25\tmp\figure_revision\linkart\tints\F4_253.png</stRef:filePath>
+                     <stRef:filePath>F4_253.png</stRef:filePath>                                                                                            
                      <stRef:documentID>0</stRef:documentID>
                      <stRef:instanceID>0</stRef:instanceID>
                   </stMfs:reference>
@@ -98,7 +98,7 @@
                <rdf:li rdf:parseType="Resource">
                   <stMfs:linkForm>EmbedByReference</stMfs:linkForm>
                   <stMfs:reference rdf:parseType="Resource">
-                     <stRef:filePath>D:\StructurAI - Project - Bamboo Scaffold\New___\UPD1\v25\tmp\fig4_edit\rasters\Figure_4_scaffold_rendering.png</stRef:filePath>
+                     <stRef:filePath>Figure_4_scaffold_rendering.png</stRef:filePath>                                                                                
                      <stRef:documentID>0</stRef:documentID>
                      <stRef:instanceID>0</stRef:instanceID>
                   </stMfs:reference>
@@ -108,37 +108,37 @@
          <xmpMM:Ingredients>
             <rdf:Bag>
                <rdf:li rdf:parseType="Resource">
-                  <stRef:filePath>D:\StructurAI - Project - Bamboo Scaffold\New___\UPD1\v25\tmp\figure_revision\linkart\tints\F4_280.png</stRef:filePath>
+                  <stRef:filePath>F4_280.png</stRef:filePath>                                                                                            
                   <stRef:documentID>0</stRef:documentID>
                   <stRef:instanceID>0</stRef:instanceID>
                </rdf:li>
                <rdf:li rdf:parseType="Resource">
-                  <stRef:filePath>D:\StructurAI - Project - Bamboo Scaffold\New___\UPD1\v25\tmp\figure_revision\linkart\tints\F4_273.png</stRef:filePath>
+                  <stRef:filePath>F4_273.png</stRef:filePath>                                                                                            
                   <stRef:documentID>0</stRef:documentID>
                   <stRef:instanceID>0</stRef:instanceID>
                </rdf:li>
                <rdf:li rdf:parseType="Resource">
-                  <stRef:filePath>D:\StructurAI - Project - Bamboo Scaffold\New___\UPD1\v25\tmp\figure_revision\linkart\tints\F4_267.png</stRef:filePath>
+                  <stRef:filePath>F4_267.png</stRef:filePath>                                                                                            
                   <stRef:documentID>0</stRef:documentID>
                   <stRef:instanceID>0</stRef:instanceID>
                </rdf:li>
                <rdf:li rdf:parseType="Resource">
-                  <stRef:filePath>D:\StructurAI - Project - Bamboo Scaffold\New___\UPD1\v25\tmp\figure_revision\linkart\tints\F4_259.png</stRef:filePath>
+                  <stRef:filePath>F4_259.png</stRef:filePath>                                                                                            
                   <stRef:documentID>0</stRef:documentID>
                   <stRef:instanceID>0</stRef:instanceID>
                </rdf:li>
                <rdf:li rdf:parseType="Resource">
-                  <stRef:filePath>D:\StructurAI - Project - Bamboo Scaffold\New___\UPD1\v25\tmp\figure_revision\linkart\tints\F4_308.png</stRef:filePath>
+                  <stRef:filePath>F4_308.png</stRef:filePath>                                                                                            
                   <stRef:documentID>0</stRef:documentID>
                   <stRef:instanceID>0</stRef:instanceID>
                </rdf:li>
                <rdf:li rdf:parseType="Resource">
-                  <stRef:filePath>D:\StructurAI - Project - Bamboo Scaffold\New___\UPD1\v25\tmp\figure_revision\linkart\tints\F4_253.png</stRef:filePath>
+                  <stRef:filePath>F4_253.png</stRef:filePath>                                                                                            
                   <stRef:documentID>0</stRef:documentID>
                   <stRef:instanceID>0</stRef:instanceID>
                </rdf:li>
                <rdf:li rdf:parseType="Resource">
-                  <stRef:filePath>D:\StructurAI - Project - Bamboo Scaffold\New___\UPD1\v25\tmp\fig4_edit\rasters\Figure_4_scaffold_rendering.png</stRef:filePath>
+                  <stRef:filePath>Figure_4_scaffold_rendering.png</stRef:filePath>                                                                                
                   <stRef:documentID>0</stRef:documentID>
                   <stRef:instanceID>0</stRef:instanceID>
                </rdf:li>

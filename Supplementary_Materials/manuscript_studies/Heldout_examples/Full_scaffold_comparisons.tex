@@ -7,13 +7,13 @@
 \newcommand{\sheet}[4]{%
 {\large\bfseries Full-scaffold comparisons\hfill Layouts #2 and #3}\par\smallskip
 \centering
-\includegraphics[width=\linewidth,height=137mm,keepaspectratio]{detailed_figures/Figure_16_heldout_comparison_#1.pdf}\par
+\includegraphics[width=\linewidth,height=131mm,keepaspectratio]{detailed_figures/Figure_16_heldout_comparison_#1.pdf}\par
 \smallskip
-\includegraphics[width=.93\linewidth,height=26mm,keepaspectratio]{detailed_figures/Figure_16_heldout_reactions_#1.pdf}\par
+\includegraphics[width=.93\linewidth,height=30mm,keepaspectratio]{detailed_figures/Figure_16_heldout_reactions_#1.pdf}\par
 \medskip
 \raggedright\small #4\par}
 \begin{document}
-\sheet{a}{0496}{0902}{The shapes include self-weight, working load and impact. In-plane translations are magnified twentyfold. Arrows show working and impact forces on a common scale. Circles mark the largest combined load. The coloured band shows local movement error. From left to right, the base plots show the left brace foot, the standard bases in front--back pairs (J1, J2, then J3, J4, and so on) and the right brace foot. Putlogs run left to right and, at each position, from bottom to top. Highlights mark the smaller error or closer peak load estimate in each task.}
+\sheet{a}{0496}{0902}{The shapes include self-weight, working load and impact. In-plane translations are magnified twentyfold. Arrows show working and impact forces on a common scale. Circles mark the largest combined load. The coloured band shows local movement error. Joint numbers follow the supports from left to right. Front bases precede back bases, and lower putlogs precede upper ones. Below each plot the circle gives the GNN reaction NRMSE and the cross gives the HHH+Phy value. Bold type marks the smaller error.}
 \newpage
-\sheet{b}{0306}{0918}{Both sheets use the same scales and error measures. A separate FEM solve with each model's predicted properties and forces gives the inverse shape. The circled joint carries the largest combined working and impact load. At a restraint, the predicted reaction equals the estimated net nodal force minus the applied force. Standard bases run left to right in front--back pairs between the two brace feet. Putlogs run left to right and from bottom to top at each position. Highlights mark the smaller error or closer peak load estimate in each task.}
+\sheet{b}{0306}{0918}{Both sheets use the same scales and error measures. A separate FEM solve with each model's predicted properties and forces gives the inverse shape. The circled joint carries the largest combined working and impact load. At a restraint, the predicted reaction equals the estimated net nodal force minus the applied force. The reaction NRMSE uses the test range of net force in each direction. Circles denote GNN and crosses denote HHH+Phy. The smaller error is in bold.}
 \end{document}

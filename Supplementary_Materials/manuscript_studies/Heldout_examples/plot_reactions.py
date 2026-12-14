@@ -25,6 +25,39 @@ plt.rcParams.update({"font.family":"serif", "font.serif":["Times New Roman","Dej
                      "mathtext.fontset":"custom","mathtext.rm":"Times New Roman","mathtext.it":"Times New Roman:italic","font.size":10, "pdf.fonttype":42, "svg.fonttype":"none"})
 rows = []
 checks = []
+statistics = []
+# Net-force ranges on the original inverse test split, in kN (Table B.1).
+# A standalone copy of the study uses the same archived limits.
+ranges = {"base":25.8991641998291-(-8.706233024597168),
+          "putlog":0.5219343304634094-(-0.5217583775520325)}
+limits = HOME.parent.parent / "models" / "test_ranges.csv"
+if limits.is_file():
+    with limits.open(encoding="utf-8-sig",newline="") as stream:
+        records={r["target"]:float(r["FEM_max"])-float(r["FEM_min"])
+                 for r in csv.DictReader(stream) if r["task"]=="inverse"}
+    for group,target in (("base","Sz"),("putlog","Sx")):
+        np.testing.assert_allclose(ranges[group],records[target],rtol=1e-12)
+
+def joint_labels(fig, ax, ids, height, scores):
+    """Number the supports in plotted order. The symbols match the legend."""
+    left = ax.get_position().x0
+    right = ax.get_position().x1
+    centre = .5*(left+right)
+    xmin,xmax=ax.get_xlim()
+    for at,joint in enumerate(ids,1):
+        x = left+(right-left)*(at-xmin)/(xmax-xmin)
+        fig.add_artist(Line2D([x,x],[1-69/height,1-71/height],color="#747979",
+                              lw=.45,transform=fig.transFigure))
+        fig.text(x,1-73/height,str(joint).removeprefix("J"),ha="center",va="top",
+                 rotation=90,fontsize=7.9,color="#233039")
+    y=1-103/height
+    fig.text(centre-60/734.4,y,"NRMSE",fontsize=9.5,color="#233039")
+    for i,(offset,marker,colour) in enumerate(((-19,"o","#555b5e"),(25,"+","#255f91"))):
+        x=centre+offset/734.4
+        fig.add_artist(Line2D([x],[y+3/height],marker=marker,ls="none",mec=colour,mfc="none",
+                              mew=.85,ms=4.1 if i==0 else 5,transform=fig.transFigure))
+        fig.text(x+5.5/734.4,y,f"{scores[i]:.3f}%",fontsize=9.5,color=colour,
+                 weight="bold" if scores[i]==min(scores) else "normal")
 
 def ordinate(fig, ax, height, bottom_tip, top_tip):
     """Extend the signed reaction axis past the ticks using the artwork's arrow profile."""
@@ -48,13 +81,14 @@ def ordinate(fig, ax, height, bottom_tip, top_tip):
 
 
 for letter, cases in zip("ab", plates):
-    height = 97.3333
+    height = 107.5
     plot_top, lower, upper = ((28.2102,13.3175,79.0253) if letter == "a" else
                               (28.4797,16.2315,83.7460))
     fig, axes = plt.subplots(1,4,figsize=(10.2,height/72))
     fig.subplots_adjust(left=.042,right=.996,bottom=1-(plot_top+38.1024)/height,
                         top=1-plot_top/height,wspace=.33)
-    fig.text(.5,4.2/height,"Support joints from left to right",ha="center",fontsize=10.2)
+    lower+=height-97.3333
+    upper+=height-97.3333
     baseline = 1 - 9/height
     y = baseline + 2.7/height
     fig.add_artist(Line2D([274/734.4,292/734.4],[y,y],color="#20272a",lw=.95,transform=fig.transFigure))
@@ -117,7 +151,15 @@ for letter, cases in zip("ab", plates):
                     ax.annotate("−0.5",(0,-.5),xycoords=offset,xytext=(-4,0),
                                 textcoords="offset points",annotation_clip=False,ha="right",
                                 va="center_baseline",fontsize=9.4)
-                checks.append((case,support,len(ref),*[float(np.sqrt(np.mean((v-ref)**2))) for v in preds]))
+                rmses=[float(np.sqrt(np.mean((v-ref)**2))) for v in preds]
+                checks.append((case,support,len(ref),*rmses))
+                scores=[100*error/ranges[support] for error in rmses]
+                joint_labels(fig,ax,a["joint_ids"][use][order],height,scores)
+                for i,model in enumerate(("GNN","HHH+Phy")):
+                    idx=np.argmax(abs(preds[i]-ref))
+                    statistics.append([case,support,model,len(ref),ranges[support],rmses[i],scores[i],
+                                       a["joint_ids"][use][idx],ref[idx],
+                                       abs(preds[i][idx]-ref[idx]),abs(preds[1-i][idx]-ref[idx])])
     for ext in ["pdf","svg"]:
         d = FIG if ext=="pdf" else HOME/"artwork"
         fig.savefig(d/f"Figure_16_heldout_reactions_{letter}.{ext}")
@@ -127,3 +169,8 @@ with (DATA/"heldout_reactions.csv").open("w",newline="",encoding="utf8") as f:
 with (DATA/"heldout_reaction_rmse.csv").open("w",newline="",encoding="utf8") as f:
     w=csv.writer(f);w.writerow(["layout","restraint","n","GNN_RMSE_kN","HHH_Phy_RMSE_kN"]); w.writerows(checks)
 assert len(rows)==125 and len(checks)==8
+with (DATA/"heldout_reaction_errors.csv").open("w",newline="",encoding="utf8") as f:
+    w=csv.writer(f)
+    w.writerow(["layout","restraint","model","n","test_range_kN","RMSE_kN","NRMSE_pct",
+                "max_error_joint","FEM_here_kN","max_abs_error_kN","other_abs_error_here_kN"])
+    w.writerows(statistics)

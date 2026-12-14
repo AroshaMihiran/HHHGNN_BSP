@@ -8,11 +8,11 @@ Some mathematical symbols are individual vector paths. Geometry PDFs from the pr
 
 For a formula with a fraction, subscript or matrix, edit its .tex file in equations/ and compile it with XeLaTeX or Tectonic. In Illustrator choose **File > Place** to insert the resulting PDF, or replace a previously placed equation with the Links panel. The .svg version contains outlined vector glyphs, so it can also be ungrouped to move individual symbols without installing the math fonts. The typeset formula is edited most directly in the companion TeX source. The native authoring files and figure-production scripts are in the supplementary manuscript_studies directory.
 
-To update the paper after editing, save the Illustrator master and export a PDF with the same filename and artboard size as its LaTeX figure. Use that PDF in Manuscript/figures/ and recompile main.tex. Numeric curves and fields can also be regenerated from the archived data with their plotting scripts.
+To update the paper after editing, save the Illustrator master and export a PDF with the same filename and artboard size as its LaTeX figure. The [figure register](FIGURES.csv) lists the PDF names used in the manuscript. The manuscript LaTeX project is separate from this repository. Numeric curves and fields can also be regenerated from the archived data with their plotting scripts.
 
 Use `Figure_<number>_<name>` for artwork and its editable companions. Use the printed number, including appendix and supplement prefixes. For example, `Figure_16_heldout_comparison_a.ai` and `Figure_16_heldout_comparison_a.pdf` are the editable master and the manuscript export for the same panels.
 
-Keep figure headings and labels as editable text. Use the face, weight and point size of the printed figure, including DejaVu Serif for panel headings and STIX General for mathematical labels where used. The [figure fonts and licences](../../Supplementary_Materials/figure_fonts/) are included for editing on another computer.
+Keep figure headings and labels as editable text. Use the face, weight and point size of the printed figure, including DejaVu Serif for panel headings and STIX General for mathematical labels where used. The [figure fonts and licences](../../figure_fonts/) are included for editing on another computer.
 
 ## Editing individual objects
 

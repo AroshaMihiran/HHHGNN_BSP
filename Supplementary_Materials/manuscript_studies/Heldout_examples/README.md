@@ -2,7 +2,7 @@
 
 Figure 16 compares the FEM solution, forward predictions and inverse reconstructions on four layouts shared by the two test sets. The first page shows layout_0496_lc3 and layout_0902_lc6. The second shows layout_0306_lc7 and layout_0918_lc5. Both pages include component errors, load estimates and support reactions. In the data files, A1 denotes GNN and A7 denotes HHH+Phy. The [selection notes](selection_notes.md) describe the ranking and eligibility criteria.
 
-The scaffold and reaction panels have separate Illustrator masters in [detailed_figures](detailed_figures/). The manuscript figures are in Manuscript/figures beside their print PDFs and Illustrator_Links. The [supplementary comparison](Full_scaffold_comparisons.pdf) pairs each set of scaffold panels with its reaction plots.
+The scaffold and reaction panels have separate Illustrator masters in [detailed_figures](detailed_figures/). The [numbered manuscript figures](../figures/) include the print PDFs, editable masters and Illustrator_Links. The [supplementary comparison](Full_scaffold_comparisons.pdf) pairs each set of scaffold panels with its reaction plots.
 
 The [ledger profiles](ledger_profiles/heldout_ledger_profiles.pdf) show one loaded ledger per case. For these profiles the displacement RMSE in millimetres covers all distinct joints on that ledger. GNN gives the closer inverse reconstruction on the selected ledgers of layouts 0902 and 0918. Figure 16 instead reports vertical displacement NRMSE across the whole scaffold, where GNN is closer only on layout 0902. The ledger errors are in [the ledger audit](data/heldout_ledger_profiles_audit.csv).
 
@@ -37,6 +37,10 @@ For an independent check, replace INVERSE_MODELS with the original Final_Models/
 ## Ground and putlog reactions
 
 The reaction panels in Full_scaffold_comparisons.pdf show each vertical ground reaction in kN and each horizontal putlog reaction along x in N. The plots follow the scaffold from left to right. The outermost points in each base plot are the two brace feet. Between them the standard bases alternate front and back, starting with J1 and J2 at the left, then J3 and J4 at the next position. Putlogs at a common horizontal position run from bottom to top. The FEM line, open GNN circles and HHH+Phy crosses refer to the same restrained coordinates. Subtracting the known external force from the directly predicted net force gives the predicted reaction. Out-of-plane reactions are outside the two force outputs. The joint values and case RMSEs are in data/heldout_reactions.csv and data/heldout_reaction_rmse.csv. Run plot_reactions.py from this edition to generate the plots. The companion verify_reactions.py checks them against the archived FEM and model exports.
+
+Numbers on the horizontal axes identify the joints in the FEM data. The circle and cross below each plot give the GNN and HHH+Phy NRMSE, respectively. Bold type marks the smaller error. For each layout and reaction component, divide the RMSE across its restrained joints by the range of the corresponding net force on the full inverse test set and multiply by 100. The denominators are 34.605397 kN for the bases and 1.043693 kN for the putlogs. Both numerator and denominator use kN, even though the putlog plots display N.
+
+The [reaction error file](data/heldout_reaction_errors.csv) gives the two NRMSEs, the joint with each model's largest absolute error and the other model's absolute error at that joint. The CSV stores all forces in kN. Multiply by 1,000 for the putlog errors in N in Section 3.5. The largest absolute errors in the four illustrated cases all occurred on layout 0306. These comparisons describe the selected cases.
 
 To publish regenerated artwork with its printed figure number or stage figure files for an existing script, see `PUBLISHING_FIGURES.md` in the supplementary directory or at the top of the standalone study archive.
 

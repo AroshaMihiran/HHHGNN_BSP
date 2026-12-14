@@ -59,7 +59,7 @@ The assigned vertical stiffness of L29 is 44.8 kN/m. The reference net force at 
 | fields_k00.npz through fields_k09.npz | Whole-scaffold FEM results, network outputs, inverse solutions and balance residuals. Field names and units are documented in model_fields.md. |
 | local_score_checks.json, native_graph_checks.csv | Independently reconstructed regional scores and comparisons against the original graph preprocessing. |
 
-The exported mesh tables are in Ledger_study/geometry. The native-case checks, worked-joint evidence, MATLAB and Illustrator masters, figure provenance and active TeX sources are included in this edition. The Overleaf ZIP contains the sources and figures needed to compile the paper. The separate Ledger_Refinement_Data.zip contains the mesh study and all four manuscript plots. Earlier dated editions retain the historical experiments.
+The [mesh tables](Ledger_study/geometry/), [numerical records](data/), [MATLAB and Illustrator artwork](figures/) and [figure provenance](FIGURE_PROVENANCE.txt) accompany the study. The [ledger archive](Ledger_Refinement_Data.zip) contains the mesh study and its four manuscript plots. The [supplementary guide](../Readme.pdf) and its [LaTeX sources](../report/) are included separately.
 
 ## Reproducing the ledger study
 

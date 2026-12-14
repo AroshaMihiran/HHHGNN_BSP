@@ -267,11 +267,10 @@ def structures(fig, f, y, arrow_scale, case):
             idx=np.argmax(np.abs(f["true_live_z_kN"]))
             ax.scatter(*ref[idx],s=18,facecolors="none",edgecolors=TRUE_FORCE,linewidths=.65,zorder=7)
             label_pos={"layout_0496_lc3":(3,h*.45),"layout_0902_lc6":(w-3,h*.22),
-                       "layout_0306_lc7":(3,h-3),"layout_0918_lc5":(w-3,h-3)}[case]
+                       "layout_0306_lc7":(3,h-3),"layout_0918_lc5":(w+3,h-3)}[case]
             ax.annotate(f["joint_ids"][idx],xy=ref[idx],xytext=label_pos,
                         ha="left" if label_pos[0]<w/2 else "right",va="center",
                         fontsize=8.3,color=TRUE_FORCE,zorder=8,
-                        bbox=dict(boxstyle="square,pad=.07",facecolor="white",edgecolor="none"),
                         arrowprops=dict(arrowstyle="-",lw=.59,color=TRUE_FORCE,shrinkB=2.5))
         else:
             field=f[task+"_motion_"+model]

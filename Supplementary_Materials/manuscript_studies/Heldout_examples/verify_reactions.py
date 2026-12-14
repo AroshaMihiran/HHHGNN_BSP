@@ -156,6 +156,36 @@ def audit(dataset, models):
                                FEM_vertical_closure_kN=closure, axis_units="N" if conversion == 1000 else "kN",
                                RMSE_kN=model_errors))
     assert sum(group["n"] for group in report) == len(panel_rows) == 125
+    # The component test ranges are shared by all four layouts (Section 2.4).
+    stats = pd.read_csv(data / "heldout_reaction_errors.csv", dtype={"layout": str})
+    assert len(stats) == 16
+    for letter,start in (("a",0),("b",4)):
+        root = ET.parse(home/"artwork"/f"Figure_16_heldout_reactions_{letter}.svg").getroot()
+        words = [u for u in root.iter() if u.tag.endswith("}text")]
+        labels = [u.text for u in words if "rotate(-90)" in u.get("transform","")]
+        percentages = [u.text for u in words if (u.text or "").endswith("%")]
+        assert len(percentages)==8
+        for index,item in enumerate(report[start:start+4]):
+            layout = item["case"].split("_")[1]
+            support = item["support"]
+            table = panel_rows.loc[(layout,support,item["component"])]
+            coordinates = pd.read_csv(dataset/item["case"]/"Joint_coordinate_FEM.csv").set_index("Joint_ID").loc[table.index]
+            seq = support_sequence(coordinates, support)
+            assert labels[:len(seq)] == [table.index[i].removeprefix("J") for i in seq]
+            labels = labels[len(seq):]
+            span = 34.60539722442627 if support=="base" else 1.043692708015442
+            for j,channel in enumerate(["GNN","HHH_Phy"]):
+                e = abs(table[channel+"_kN"]-table.FEM_kN)
+                nrmse = 100*np.sqrt((e**2).mean())/span
+                assert percentages[2*index+j] == f"{nrmse:.3f}%"
+                row = stats.loc[(stats.layout==layout)&(stats.restraint==support)&
+                                (stats.model==("GNN" if j==0 else "HHH+Phy"))].iloc[0]
+                assert e.idxmax()==row.max_error_joint
+                other = "GNN_kN" if j else "HHH_Phy_kN"
+                other_error = abs(table.loc[e.idxmax(),other]-table.loc[e.idxmax(),"FEM_kN"])
+                np.testing.assert_allclose([row.NRMSE_pct,row.max_abs_error_kN,row.other_abs_error_here_kN],
+                                           [nrmse,e.max(),other_error],rtol=1e-9,atol=1e-12)
+        assert not labels
     return dict(joint_reactions=len(panel_rows), panels=len(panels), plotted_values=3*len(panel_rows),
                 FEM_combo="COMBO_SW_IL_WL", checks=report)
 
