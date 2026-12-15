@@ -68,37 +68,31 @@ We ran all four examples after extracting the package in a separate directory. A
 \subsection*{Checking the published comparisons}
 The \path{manuscript_studies/data} folder contains three checks. \path{test_comparisons.csv} gives the pooled test errors and case comparisons in Tables~3 and~4 and Fig.~9. \path{scaffold_comparisons.csv} gives the combined error for the 34 brace joints in Fig.~10 and the force estimates at the most heavily loaded joints in Fig.~16. \path{ledger_comparisons.csv} gives the rankings for Figs.~12--15. The commands to reproduce these files are in \path{manuscript_studies/README.md}.
 \clearpage
-\section{Checking the ledger refinement and local substitutions}
-On layout~0789 a 1~kN downward working load acts at transom offset J1069 in addition to self-weight. Lashing L371 transmits the force to J497 on front ledger F5. Each refinement bisects the longest element in each of the nine spans, choosing the leftmost in a tie. The source case, ten meshes, results and scripts are in \path{manuscript_studies/Ledger_study}. See \path{manuscript_studies/Ledger_Refinement_Profiles.pdf} for the profiles and scores. From the ledger directory, run
+\section{Checking the ledger refinement study}
+\subsection*{How the mesh changes}
+On layout~0789, a 1~kN downward working load acts at transom offset J1069 in addition to self-weight. Lashing L371 transfers the load to joint J497 on front ledger F5. Lashing L29 connects the ledger to the standard at J77.
+
+Ledger F5 has nine spans and initially contains 40 beam elements. At each step we split the longest element in each span into two equal halves. If two or more elements have the same maximum length, we split the leftmost one. After nine steps the ledger contains 121 elements. The load, supports and material properties remain the same. Each new joint supplies an additional observation to the inverse models.
+
+\subsection*{How to reproduce the results}
+Open \path{manuscript_studies/Ledger_study}. The \path{geometry} folder contains the source layout and all ten meshes. To recalculate the errors from the archived predictions in \path{data}, run
 {\small
 \begin{verbatim}
 python replay_portable.py --from-archive --output replayed/archived
-python crossing_substitutions.py --output replayed/crossings.csv
 \end{verbatim}}
-To rerun the ten selected checkpoints on all ten meshes, use
-{\small\begin{verbatim}
+To run all five forward and five inverse models on each mesh and reconstruct the deflections from the inverse estimates, run
+{\small
+\begin{verbatim}
 python replay_portable.py --output replayed/data
 \end{verbatim}}
-The \verb|--from-archive| option checks the scoring alone. Rerunning the models gave the same rankings on all ten meshes across 100 model evaluations and 50 inverse reconstruction solves. The displacement and rigidity errors agreed to the stored precision in all 1,000 span and whole-ledger records. The largest difference in EQ was \(1.14\times10^{-7}\).
+The second command runs 100 model evaluations and 50 inverse FEM reconstructions. Both commands compare the recalculated scores with the archived values for the nine spans and the whole ledger. The file \path{comparison_with_archive.json} in the chosen output folder gives the largest difference for each metric.
 
-The substitutions vary the vertical stiffness of L29 and the net vertical force at J1069. The reference force includes 1.78~N of self-weight at J1069. We score the reconstruction at all 122 ledger joints on the finest mesh. The original FEM displacement range is 23.349~mm, from $-21.258$~mm at J497 to $+2.091$~mm at J713.
+\subsection*{What to compare in manuscript Figs.~12--15}
+The file \path{manuscript_studies/Ledger_Refinement_Profiles.pdf} shows the deflection and error profiles for all ten meshes. In \path{ledger_metrics.csv}, select \path{span} equal to \path{all} for the whole-ledger curves in Fig.~14. The displacement errors use the same reference range of 23.349~mm on every mesh. The forward equilibrium check starts with 41 moment balances. On the finest mesh it includes 122 moment balances and 81 vertical force balances.
 
-The ledger profiles divide rigidity RMSE and MAE by the original ledger's $EI$ range. Manuscript Fig.~15 divides RMSE by each span's length-weighted RMS rigidity (Section~2.4). For forward EQ, the original ledger supplies 41 moment balances and the finest mesh supplies 122 moment and 81 vertical-force balances (manuscript Fig.~14).
+For the rigidity curves in Fig.~15(a--i), select the numbered spans and read \path{ei_relative_rms_pct}. This column gives the rigidity RMSE as a percentage of the reference RMS rigidity in that span. The profile sheets also report errors relative to the original rigidity range of the whole ledger. For the definitions used in the manuscript, see Section~2.4.
 
-\begin{table}[ht]\centering
-\caption{Finest-mesh reconstructions with all other estimates from HH. Shading identifies the sag closest to the FEM value of 21.26~mm and the lowest ledger NRMSE in these four solves.}
-\begin{tabular}{@{}llrr@{}}
-\toprule
-L29 stiffness from & J1069 force from & J497 sag (mm) & Ledger NRMSE (\%)\\\midrule
-HH & HH & \bestresult{modelHH}{25.20} & \bestresult{modelHH}{5.16}\\
-HHH & HH & 27.39 & 8.16\\
-HH & HHH & 14.38 & 9.89\\
-HHH & HHH & 15.63 & 8.17\\\bottomrule
-\end{tabular}
-\end{table}
-HH overestimates the sag at J497. Using the softer HHH lashing increases the sag further, whereas using the smaller HHH force reduces it below the FEM value. In the reciprocal test, substituting both HH estimates into the HHH reconstruction lowers ledger NRMSE from 8.24\% to 4.91\%. The four rows above and the four reciprocal combinations give eight FEM solutions. Both models use supervision alone.
-
-All supplied hierarchical models update the active relation families in parallel. A future study could train a level-wise model on the same data, passing the local joint updates to spans and then to whole members.
+For Fig.~15(j,k), open \path{ledger_points.csv} and compare the models at each refinement level. The assigned vertical stiffness at L29 is 44.80~kN/m. The net force at J1069 includes 1.78~N of self-weight and is negative because it acts downwards. On the four finest meshes, GNN gives the closest stiffness estimate. HHH+Phy gives the closest force estimate on all ten meshes.
 \clearpage
 \input{evidence}
 \end{document}

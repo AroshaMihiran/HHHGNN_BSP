@@ -13,7 +13,7 @@ The section numbers below refer to [Readme.pdf](Supplementary_Materials/Readme.p
 | Guide | Question | Files |
 | --- | --- | --- |
 | §1 · pp. 1–2 | How do the predictions compare with the finite-element solution? | [Four scaffold comparisons](Supplementary_Materials/manuscript_studies/Heldout_examples/Full_scaffold_comparisons.pdf) · [Example inputs](Supplementary_Materials/examples/) · [Layout 0496 outputs](Supplementary_Materials/examples/preview_0496/) |
-| §2 · p. 3 | What changes when the same nine ledger spans are refined? | [Profiles for all ten meshes](Supplementary_Materials/manuscript_studies/Ledger_Refinement_Profiles.pdf) · [Refinement and local substitution checks](Supplementary_Materials/manuscript_studies/Ledger_study/README.md) |
+| §2 · p. 3 | What changes when the same nine ledger spans are refined? | [Profiles for all ten meshes](Supplementary_Materials/manuscript_studies/Ledger_Refinement_Profiles.pdf) · [Mesh refinement and error calculations](Supplementary_Materials/manuscript_studies/Ledger_study/README.md) |
 | §3 · pp. 4–10 | How accurate are the models across the original test sets? | [Forward scores](Supplementary_Materials/evidence/data/forward_parity_metrics.csv) · [Inverse scores](Supplementary_Materials/evidence/data/inverse_parity_metrics.csv) · [Training curves](Supplementary_Materials/evidence/data/training_curves.csv) · [Plots and checks](Supplementary_Materials/evidence/README.md) |
 | §4 · p. 10 | How much time did training and prediction take? | [Training costs](Supplementary_Materials/evidence/data/training_costs.csv) · [Timing summary](Supplementary_Materials/evidence/data/runtime_summary.csv) · [Computing environment](Supplementary_Materials/evidence/data/runtime_environment.csv) |
 

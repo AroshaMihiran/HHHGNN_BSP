@@ -54,7 +54,6 @@ The assigned vertical stiffness of L29 is 44.8 kN/m. The reference net force at 
 | ledger_profiles.csv | Observed and forward-predicted or inverse-reconstructed vertical displacement along the ledger in mm. |
 | ledger_ei_profiles.csv | Assigned and predicted flexural rigidity at every ledger element. |
 | ledger_points.csv | Assigned stiffness at L29 and net force at J1069, predictions, signed errors and absolute percentage errors. |
-| crossing_substitutions_k09.csv | Eight FEM reconstructions using the HH or HHH predictions on the finest mesh. Each row identifies which model supplied the L29 vertical stiffness and J1069 net force. |
 | ledger_spans.csv | Original boundaries and number of elements in each span at every refinement. |
 | fields_k00.npz through fields_k09.npz | Whole-scaffold FEM results, network outputs, inverse solutions and balance residuals. Field names and units are documented in model_fields.md. |
 | local_score_checks.json, native_graph_checks.csv | Independently reconstructed regional scores and comparisons against the original graph preprocessing. |
@@ -70,7 +69,7 @@ From the Ledger_study directory the following commands run against the packaged 
     python verify_ledger_plates.py data regenerated
     python verify_models.py data native_check
 
-For a fresh evaluation from the bundled checkpoints, follow the instructions in [Ledger_study/README.md](Ledger_study/README.md). Sections 1 and 2 of [Readme.pdf](../Readme.pdf) explain how to run the four examples and repeat the substitutions on the finest mesh.
+For a fresh evaluation from the bundled checkpoints, follow the instructions in [Ledger_study/README.md](Ledger_study/README.md). Sections 1 and 2 of [Readme.pdf](../Readme.pdf) explain how to run the four examples and reproduce the ledger predictions and errors on all ten meshes.
 
 All ten meshes represent the same scaffold and loads. Each added node provides another simulated movement observation to the inverse models.
 

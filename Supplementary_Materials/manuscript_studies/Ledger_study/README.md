@@ -22,7 +22,6 @@ The assigned vertical stiffness of L29 is 44.8 kN/m. The reference force at J106
 | ledger_profiles.csv | Observed and forward-predicted or inverse-reconstructed vertical displacement along the ledger in mm. |
 | ledger_ei_profiles.csv | Assigned and predicted flexural rigidity at every ledger element. |
 | ledger_points.csv | Assigned stiffness at L29 and net force at transom joint J1069, predictions, signed errors and absolute percentage errors. |
-| crossing_substitutions_k09.csv | Eight FEM reconstructions using the HH or HHH predictions on the finest mesh. Each row identifies which model supplied the L29 vertical stiffness and J1069 net force. |
 | ledger_spans.csv | Original boundaries and number of elements in each span at every refinement. |
 | fields_k00.npz through fields_k09.npz | Whole-scaffold FEM results, network outputs, inverse solutions and balance residuals. Field names and units are documented in model_fields.md. |
 | local_score_checks.json, native_graph_checks.csv | Independently reconstructed regional scores and comparisons against the original graph preprocessing. |
@@ -41,14 +40,6 @@ The original six source CSVs and the recorded split are under geometry/source_la
 To calculate only the regional scores from the archived fields, run
 
     python replay_portable.py --from-archive --output replayed/archived
-
-To repeat the eight local substitution solves on the finest mesh, including the two unmodified HH and HHH reconstructions, run
-
-    python crossing_substitutions.py --output replayed/crossing_substitutions.csv
-
-The default uses the study's archived predictions. To repeat the same solves using your fresh predictions, run
-
-    python crossing_substitutions.py --data replayed/data --output replayed/crossing_substitutions_fresh.csv
 
 To draw the four manuscript figures and the complete profile atlas from the results, run
 
