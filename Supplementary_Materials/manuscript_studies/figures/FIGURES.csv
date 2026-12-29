@@ -1,10 +1,10 @@
 figure,page,vector_pdf,editable_Illustrator_master,description
-1,4,Figure_1_scaffold.pdf,Figure_1_scaffold.ai,"Scaffold members, lashing types, supports, coordinate directions and working and impact loads."
-2,5,Figure_2_study_overview.pdf,Figure_2_study_overview.ai,"Geometry, mesh and load case. The forward model (blue) predicts movements and the inverse model (grey) estimates rigidities, lashing stiffnesses and net forces."
-3,6,Figure_3_lashing_test_fits.pdf,Figure_3_lashing_test_fits.ai,Measured force and displacement for the first specimen in each lashing test series and the corresponding linear fit.
-4,7,Figure_4_fem_idealization.pdf,Figure_4_fem_idealization.ai,Beam and spring idealizations. The axes in (a) and (d) use the same orientation. Four shades of red distinguish the lashing types.
-5,9,Figure_5_message_groups.pdf,Figure_5_message_groups.ai,"The same five ledger joints appear on the scaffold and in the enlarged view. Nested bands show four beam elements, two bay spans and one continuous ledger. The prediction heads distinguish forward (blue) and inverse (grey) outputs."
-6,10,Figure_6_training_objectives.pdf,Figure_6_training_objectives.ai,Loads and reactions at free and restrained joints and vertical balance at a ledger crossing. The circled cross denotes positive Y into the page.
+1,3,Figure_1_scaffold.pdf,Figure_1_scaffold.ai,"Scaffold members, lashing types, supports, coordinate directions and working and impact loads."
+2,4,Figure_2_study_overview.pdf,Figure_2_study_overview.ai,"Geometry, mesh and load case. The forward model (blue) predicts movements and the inverse model (grey) estimates rigidities, lashing stiffnesses and net forces."
+3,5,Figure_3_lashing_test_fits.pdf,Figure_3_lashing_test_fits.ai,Measured force and displacement for the first specimen in each lashing test series and the corresponding linear fit.
+4,6,Figure_4_fem_idealization.pdf,Figure_4_fem_idealization.ai,Beam and spring idealizations. The axes in (a) and (d) use the same orientation. Four shades of red distinguish the lashing types.
+5,8,Figure_5_message_groups.pdf,Figure_5_message_groups.ai,"The same five ledger joints appear on the scaffold and in the enlarged view. Nested bands show four beam elements, two bay spans and one continuous ledger. The prediction heads distinguish forward (blue) and inverse (grey) outputs."
+6,9,Figure_6_training_objectives.pdf,Figure_6_training_objectives.ai,Loads and reactions at free and restrained joints and vertical balance at a ledger crossing. The circled cross denotes positive Y into the page.
 7,13,Figure_7_worked_scaffold_case.pdf,Figure_7_worked_scaffold_case.ai,"A 1 kN working load acts on the transom at J1069. The panels show the scaffold, FEM response and beam properties."
 8,14,Figure_8_worked_lashing_balance.pdf,Figure_8_worked_lashing_balance.ai,Force and moment balances at standard joint J77 and ledger joint J497. L371 transfers load from transom joint J1069 to J497. L29 connects J497 to J77.
 9,16,Figure_9_native_boxes.pdf,Figure_9_native_boxes.ai,Original test distributions and individual scores for the scaffold carrying 1 kN at J1069.

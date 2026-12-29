@@ -1,7 +1,7 @@
 manuscript_number,LaTeX_labels,manuscript_source,editable_TeX,vector_PDF,outlined_SVG
 1–2,"eq:relation-update, eq:return-message",methods.tex,1-2_relation-update.tex,1-2_relation-update.pdf,1-2_relation-update.svg
 3,eq:joint-family-update,methods.tex,3_joint-family-update.tex,3_joint-family-update.pdf,3_joint-family-update.svg
-4,eq:range-nrmse,evaluation_measures.tex,4_range-nrmse.tex,4_range-nrmse.pdf,4_range-nrmse.svg
+4a-4b,"eq:nmae, eq:nrmse",evaluation_measures.tex,4_range-nrmse.tex,4_range-nrmse.pdf,4_range-nrmse.svg
 5,eq:ledger-rigidity-error,evaluation_measures.tex,5_ledger-rigidity-error.tex,5_ledger-rigidity-error.pdf,5_ledger-rigidity-error.svg
 6,eq:spatial-motion,evaluation_measures.tex,6_spatial-motion.tex,6_spatial-motion.pdf,6_spatial-motion.svg
 7,eq:balance,evaluation_measures.tex,7_balance.tex,7_balance.pdf,7_balance.svg

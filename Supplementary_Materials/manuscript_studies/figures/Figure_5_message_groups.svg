@@ -3495,7 +3495,7 @@
 				/>
 			<path fill-rule="evenodd" clip-rule="evenodd" fill="#1F282B" d="M140,307.548l-4.25,1.87v-3.73999L140,307.548"/>
 		</g>
-		<text transform="matrix(1 0 0 1 4 203.05)" fill="#22323A" font-family="Times New Roman, serif" font-weight="bold" font-size="12.1px">(b) Which relations reach joint 2?</text>
+		<text transform="matrix(1 0 0 1 4 203.05)" fill="#22323A" font-family="Times New Roman, serif" font-weight="bold" font-size="12.1px">(b) Relations that carry messages to joint 2</text>
 		<text transform="matrix(1 0 0 1 2 310.04999)" fill="#22323A" font-family="Times New Roman, serif" font-weight="bold" font-size="8.55px">Stage 1</text>
 		<text transform="matrix(1 0 0 1 39 310.04999)" fill="#22323A" font-family="Times New Roman, serif" font-size="8.55px">beams and lashings</text>
 		<text transform="matrix(1 0 0 1 147 310.04999)" fill="#22323A" font-family="Times New Roman, serif" font-weight="bold" font-size="8.55px">Stages 2 and 3</text>

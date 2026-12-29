@@ -1,8 +1,10 @@
-\documentclass[11pt,border=2pt]{standalone}
-\usepackage{amsmath,amssymb,txfonts}
+\documentclass[11pt,border=3pt]{standalone}
+\usepackage{amsmath,amssymb}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
 \begin{document}
-\(\displaystyle
-{\rm NMAE}=\frac{100}{D_y}\frac{1}{n}\sum_{i=1}^n |e_i|,\qquad
- {\rm NRMSE}=\frac{100}{D_y}\sqrt{\frac{1}{n}\sum_{i=1}^n e_i^2}.
-\)
+\(\displaystyle\begin{aligned}
+ \mathrm{NMAE}&=\frac{100}{nD_y}\sum_{i=1}^n |e_i|,\\
+ \mathrm{NRMSE}&=\frac{100}{D_y}\sqrt{\frac{1}{n}\sum_{i=1}^n e_i^2}.
+\end{aligned}\)
 \end{document}

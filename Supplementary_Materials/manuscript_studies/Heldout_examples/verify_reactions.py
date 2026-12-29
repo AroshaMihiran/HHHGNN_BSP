@@ -156,7 +156,7 @@ def audit(dataset, models):
                                FEM_vertical_closure_kN=closure, axis_units="N" if conversion == 1000 else "kN",
                                RMSE_kN=model_errors))
     assert sum(group["n"] for group in report) == len(panel_rows) == 125
-    # The component test ranges are shared by all four layouts (Section 2.4).
+    # The component test ranges are shared by all four layouts (Section 2.7).
     stats = pd.read_csv(data / "heldout_reaction_errors.csv", dtype={"layout": str})
     assert len(stats) == 16
     for letter,start in (("a",0),("b",4)):

@@ -1,6 +1,6 @@
 # Bamboo scaffold manuscript and research files
 
-For the original-mesh comparisons, the target ranges in Appendix B, Table B.1, define the normalization for the boxplots and the component errors printed below the scaffold views. Section 2.4 defines the relative RMS rigidity error for the ledger. Section 3.4 gives the fixed displacement range for this study.
+For the original-mesh comparisons, the target ranges in Appendix B, Table B.1, define the normalization for the boxplots and the component errors printed below the scaffold views. Section 2.7 defines NMAE in Eq. (4a), NRMSE in Eq. (4b) and the relative RMS error in ledger rigidity in Eq. (5). Section 3.4 gives the fixed displacement range for this study.
 
 Figures 12 and 13 show the FEM deflection and the errors of the five models in each task on the original ledger mesh and nine refinements. Figure 14 tracks the whole-ledger scores. Figure 15(a–i) shows the rigidity error in each span, calculated by dividing the length-weighted RMSE by the length-weighted RMS of the assigned rigidity in that span. Panels (j,k) show the vertical lashing stiffness at L29 and the net vertical force at J1069.
 
